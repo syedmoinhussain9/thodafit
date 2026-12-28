@@ -18,7 +18,10 @@ export function NaturalSwapCard({
   lang,
 }: NaturalSwapCardProps) {
   return (
-    <div className="space-y-2.5 rounded-xl border border-border-subtle bg-accent-soft p-3.5">
+    <section
+      aria-label={dict.today.naturalSwapTitle}
+      className="space-y-2.5 rounded-xl border border-border-subtle bg-accent-soft p-3.5"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-[14px] font-semibold leading-[1.4] text-accent-soft-text">
           {dict.today.naturalSwapTitle} (~{swapResult.targetProteinG}g)
@@ -48,6 +51,6 @@ export function NaturalSwapCard({
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }

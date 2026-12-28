@@ -44,11 +44,6 @@ export function MoveCard({
               ({completedCount}/{activeIds.length})
             </span>
           </h2>
-          {routine.includesWrestlerDrill && !isLowBattery && (
-            <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-medium leading-[1.4] text-accent-soft-text">
-              {dict.today.wrestlerBadge}
-            </span>
-          )}
         </div>
 
         <div className="grid grid-cols-2 gap-2">

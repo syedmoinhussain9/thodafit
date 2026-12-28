@@ -25,10 +25,11 @@ export function TopBar({
   return (
     <header className="overflow-hidden rounded-2xl border border-border-subtle bg-card">
       <ThemeMotif />
-      <div className="space-y-3 p-4">
+      <div className="space-y-2.5 px-4 pb-3.5 pt-2.5">
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/profile"
+            prefetch={false}
             className="flex min-w-0 items-center gap-3 rounded-xl py-0.5 pr-2 transition-colors hover:bg-muted-surface"
           >
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-text">

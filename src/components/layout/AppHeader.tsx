@@ -102,6 +102,7 @@ export function AppHeader({
         ) : (
           <Link
             href="/"
+            prefetch={false}
             className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg pr-1.5 transition-opacity hover:opacity-85"
           >
             {brandContent}

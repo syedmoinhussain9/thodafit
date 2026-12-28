@@ -96,20 +96,21 @@
 │   │   ├── shadowBoxing.test.ts
 │   │   ├── catalogMerger.test.ts
 │   │   ├── catalogs.test.ts
-│   │   └── corePurity.test.ts
+│   │   ├── corePurity.test.ts
+│   │   └── themeCache.test.ts
 │   ├── integration/              # Vitest + fake-indexeddb tests for db.ts & backup.ts
 │   │   ├── db.test.ts
 │   │   └── backup.test.ts
-│   └── e2e/                      # Playwright mobile viewport & Airplane Mode offline checks (Hat 4)
+│   └── e2e/                      # Playwright prod E2E & cold-offline checks (port 3001)
 │       ├── onboarding-and-today.spec.ts
 │       ├── offline-reload.spec.ts
 │       └── shadow-boxing-fallback.spec.ts
 ├── next.config.ts                # Serwist integration (incl. additionalPrecacheEntries), HTTP headers, strict config
 ├── postcss.config.mjs            # Tailwind CSS v4 PostCSS plugin
-├── package.json                  # Scripts (--webpack for Next 16 + Serwist dev/build, typecheck, test)
+├── package.json                  # Scripts (--webpack for Next 16 + Serwist dev/build, typecheck, test, test:e2e)
 ├── tsconfig.json                 # strict: true, noUncheckedIndexedAccess: true, jsx: react-jsx, @serwist/next/typings
-├── vitest.config.ts              # Vitest node config with @/ alias (Phase 1)
-└── playwright.config.ts          # Added in Hat 4
+├── vitest.config.ts              # Vitest node config with @/ alias
+└── playwright.config.ts          # Playwright E2E config targeting prod server on 127.0.0.1:3001
 ```
 
 ## 2. Shared TypeScript Contracts (`/src/core/types/models.ts`)

@@ -58,7 +58,7 @@ export default function RootLayout({
           {PRE_PAINT_THEME_SCRIPT}
         </Script>
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <AppShell>{children}</AppShell>
       </body>
     </html>

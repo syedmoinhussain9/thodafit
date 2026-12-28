@@ -73,7 +73,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Permissions-Policy",
-            value: "geolocation=(), camera=(), microphone=(), notifications=()",
+            value: "geolocation=(), camera=(), microphone=()",
           },
           {
             key: "Content-Security-Policy",

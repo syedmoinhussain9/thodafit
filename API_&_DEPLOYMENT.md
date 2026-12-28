@@ -39,7 +39,7 @@ Configure `headers()` in `next.config.ts` (works directly on Vercel without requ
 | `/(.*)` | `X-Content-Type-Options` | `nosniff` |
 | `/(.*)` | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `/(.*)` | `X-Frame-Options` | `DENY` |
-| `/(.*)` | `Permissions-Policy` | `geolocation=(), camera=(), microphone=(), notifications=()` |
+| `/(.*)` | `Permissions-Policy` | `geolocation=(), camera=(), microphone=()` |
 | `/(.*)` | `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` |
 
 - *CSP Note:* Static/offline-precached Next.js App Router requires `'unsafe-inline'` for framework hydration scripts and inline styles (nonce-based strict CSP forces dynamic per-request SSR, breaking offline static precaching). Development mode (`NODE_ENV !== "production"`) adds `'unsafe-eval'` and `ws: wss:` strictly for `next dev --webpack` source maps and HMR; **production never includes `'unsafe-eval'` or `ws:`/`wss:`**. Web Audio API and `window.speechSynthesis` require no network directive. When Phase 2 Google Drive sync is added, extend `connect-src` / `script-src` only for `accounts.google.com` and `www.googleapis.com`.

@@ -102,6 +102,7 @@ export function BottomNav({ lang }: BottomNavProps) {
             <li key={item.href} className="flex min-w-0">
               <Link
                 href={item.href}
+                prefetch={false}
                 aria-current={isActive ? "page" : undefined}
                 className={`relative flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1.5 text-center transition-colors ${
                   isActive

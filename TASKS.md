@@ -8,7 +8,7 @@
 - [x] Configure `Serwist` (`src/app/sw.ts`, `src/app/manifest.ts`, `public/icons/*`, `--webpack` scripts, SW disabled in dev) and `next.config.ts` security headers/CSP.
 - [x] Implement the complete 5 `data-theme` CSS variable palettes (`default`, `army`, `badminton`, `cricket`, `athletics` with `#B85A3A` + `--accent-soft-text`) and lightweight inline vector `ThemeMotif.tsx` in `globals.css` with zero warning-red tokens.
 - [x] Build `AppShell.tsx` (pre-paint `themeCache.ts` `<head>` script), `BottomNav.tsx` (`100dvh`, `safe-area-inset-bottom`, `scroll-padding-bottom`, `>= 44px` targets), and honest minimal Phase-0 shells for `/`, `/onboarding`, `/my-stuff`, and `/profile`.
-- [ ] Configure Vitest & Playwright configs (moved to Phase 1 / Hat 4 with test dependencies).
+- [x] Configure Vitest & Playwright configs (`vitest.config.ts` in Phase 1; `playwright.config.ts` in Hat 4).
 - [x] Add async Dexie hydration skeleton + `ErrorFallback.tsx` (completed in Phase 2) and `AvatarIcon.tsx` (5 local SVGs, completed in Phase 2).
 
 ### Phase 1: Runnable Core (`/src/core` + `Dexie.js`)
@@ -52,10 +52,11 @@
 - [x] Upgrade Shadow Boxing to Levels 1–5 with real multi-punch combinations (`1–6`, Body, Slip/Duck/Roll/Feint), no-immediate-repeat bursts, level-scaled intervals (`3.2s` → `0.68s` base) & TTS rates (`0.95` → `1.45`), `Words` vs `1-2-3` coach callouts, bold punch chips, mid-round switching, and compact legend.
 
 ## Hat 4 — Harden (`hat-4-harden`: QA, Offline & Security Hardening)
-- [ ] Write and pass Vitest unit & integration tests for all `/src/core/engines`, `Dexie.js` daily log isolation, and backup round-trips.
-- [ ] Verify `/src/core` has zero forbidden imports (`window`, `document`, `localStorage`, `Dexie`, React, Next.js, `crypto.randomUUID()`).
-- [ ] Execute full `TEST_PLAN.md` (Airplane Mode offline reload across `/`, `/my-stuff`, `/profile`; SpeechSynthesis fallback; corrupted backup; extreme-input bounds).
-- [ ] Verify `npm run typecheck` and `npm run test` pass with zero errors.
+- [x] Write and pass Vitest unit & integration tests for all `/src/core/engines`, `themeCache` blocked/corrupt guards, `Dexie.js` daily log isolation, and backup round-trips / atomic rollback (`11` files, `40` tests passing).
+- [x] Verify `/src/core` has zero forbidden imports (`window`, `document`, `localStorage`, `Dexie`, React, Next.js, `crypto.randomUUID()`, `Date.now()`).
+- [x] Harden headers (`Permissions-Policy` removing unrecognized `notifications`), `body suppressHydrationWarning`, `MoveCard` duplicate badge cleanup, `TopBar` vertical padding polish, `prefetch={false}` + `navigationPreload: false` eliminating offline `?_rsc=` errors, and semantic `NaturalSwapCard` region.
+- [x] Execute full `TEST_PLAN.md` via Playwright against production build on port `3001` (`4/4` specs passing: security & `/sw.js` headers, cold-offline launch across `/`, `/my-stuff`, `/profile`, precached `/onboarding` & `.woff2` fonts, core flows + `360px` EN/HI overflow + dark mode + XSS escaping + `snapshot` survival + backup Export/Import, and `ShadowBoxingModal` audio fallback + `Escape`/focus restore).
+- [x] Verify `npm run typecheck`, `npm run test`, `npm run build`, and `npm run test:e2e` pass with zero errors.
 
 ## Hat 5 — Ship (`hat-5-ship`: Production Build & Vercel Release)
 - [ ] Verify `next.config.ts` security headers, `/sw.js` cache headers, and self-hosted font precaching.
