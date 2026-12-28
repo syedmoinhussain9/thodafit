@@ -14,11 +14,11 @@ Warning red is strictly banned across all 5 themes. Over-calorie states or misse
 | **Cricket** | `#F9F8F3` | `#FFFFFF` | `#222921` | `#5E665C` | `#2E6F40` | `#E6F0E8` |
 | **Athletics / Olympic** | `#FAF6F4` | `#FFFFFF` | `#262120` | `#6B5E5B` | `#B85A3A` | `#F5E5DF` |
 
-*Note: Each theme also defines a subtle vector border/icon accent (e.g., chevron for Army, court line for Badminton, seam divider for Cricket, track stripe for Athletics). Zero photographic backgrounds.*
+*Note: Each theme also defines a subtle vector border/icon accent (e.g., chevron for Army, court line for Badminton, seam divider for Cricket, track stripe for Athletics). Zero photographic backgrounds. Athletics `#B85A3A` is a warm track-clay terracotta accent, not a warning-red color.*
 
 ## 3. Typography
-- **Latin (English):** `Inter` (system fallback: `system-ui, sans-serif`).
-- **Devanagari (Hindi):** `Noto Sans Devanagari` (loaded cleanly for crisp Hindi legibility).
+- **Latin (English):** `Inter` (self-hosted at build time via `next/font` for offline reliability; system fallback: `system-ui, sans-serif`).
+- **Devanagari (Hindi):** `Noto Sans Devanagari` (self-hosted at build time via `next/font` so Devanagari renders crisply offline in Airplane Mode with zero runtime CDN calls).
 - **Scale:**
   - Page Title: `20px` Bold (`1.25rem`)
   - Card Heading: `16px` SemiBold (`1rem`)

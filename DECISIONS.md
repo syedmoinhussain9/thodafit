@@ -7,8 +7,8 @@
 
 ## ADR-002: Two-Layer Data Model (Read-Only JSON + IndexedDB Overrides)
 - **Context:** Fixed food/exercise catalogs miss regional Indian dishes and personal humor, but mutating bundled files breaks app updates.
-- **Decision:** Keep bundled catalogs read-only in `/src/core/catalogs` (Layer 1) and store user additions + `hiddenDefaultIds` in IndexedDB (Layer 2), merged at runtime.
-- **Consequences:** Safe catalog updates via Vercel deploys without ever overwriting user customizations.
+- **Decision:** Keep bundled catalogs read-only in `/src/core/catalogs` (Layer 1, using prefixed IDs `ex_`, `food_`, `msg_`, `sport_`) and store user additions + non-destructive, reversible `hiddenDefaultIds` in IndexedDB (Layer 2), merged at runtime.
+- **Consequences:** Safe catalog updates via Vercel deploys without ever overwriting user customizations or colliding IDs across tables.
 
 ## ADR-003: Portable `/src/core` for Future Expo Android Port
 - **Context:** ThodaFit launches as a Web PWA first, then ports to Google Play via React Native + Expo.
@@ -22,8 +22,8 @@
 
 ## ADR-005: Bilingual Scope Lock (English + Hindi Only)
 - **Context:** India has many regional languages, but translating and maintaining 10+ catalogs stalls MVP velocity.
-- **Decision:** Ship `en` and `hi` in MVP; allow users to type Layer 2 custom items in any language/script they prefer.
-- **Consequences:** Fast MVP delivery with clean Devanagari typography.
+- **Decision:** Ship `en` and `hi` in MVP using **casual, everyday conversational Hindi in Devanagari** (friendly, warm, non-preachy, natural Hinglish words like *वॉक*, *रोटी*, *कसरत* where people actually use them — zero stiff textbook Sanskritized Hindi). Allow users to type Layer 2 custom items in any language/script they prefer.
+- **Consequences:** Fast MVP delivery with approachable copy and clean offline Devanagari typography.
 
 ## ADR-006: Optional BYOC Cloud Sync via Google Drive `appDataFolder` (Phase 2)
 - **Context:** Users switching devices or clearing browser cache need a backup option without us hosting their personal health data.

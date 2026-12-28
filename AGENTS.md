@@ -4,11 +4,11 @@ All AI coding agents operating on this repository must obey this constitution wi
 
 ## 1. The 5-Hat SDLC Workflow
 Work in strict, sequential Hats. Never mix responsibilities within a single commit or sprint:
-1. **Architect Hat:** Define/update data models, `/src/core` module boundaries, and ADRs (`ARCHITECTURE.md`, `DECISIONS.md`).
-2. **Designer Hat:** Define/update theme tokens, bilingual copy, and screen layouts (`DESIGN.md`, `UI_SPEC.md`).
-3. **Builder Hat:** Implement vertical slices strictly matching `PRD.md`, `ARCHITECTURE.md`, and `TASKS.md`.
-4. **Tester Hat:** Write and execute unit, integration, and offline tests (`TEST_PLAN.md`). Verify `npm run typecheck` and `npm run test` pass with zero errors.
-5. **Release Hat:** Verify PWA manifest, Serwist offline caching, and Vercel production build (`API_&_DEPLOYMENT.md`).
+1. **`hat-1-scope` (Product & Scope Lock):** Audit PRD, cut scope creep, lock MVP boundaries, and structure `TASKS.md` before architecture or coding begins.
+2. **`hat-2-architect` (Architecture & Design Spec):** Lock folder structure, data schemas, `/src/core` boundaries, theme/UI contracts, and ADRs (`ARCHITECTURE.md`, `DESIGN.md`, `UI_SPEC.md`, `DECISIONS.md`).
+3. **`hat-3-prototype` (Vertical-Slice Build):** Implement multi-phase working vertical slices strictly matching `PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, and `TASKS.md`.
+4. **`hat-4-harden` (QA, Offline & Security Hardening):** Audit security, offline/error guards, `/src/core` purity, and edge cases; execute `TEST_PLAN.md` (`npm run typecheck`, `npm run test`, Playwright offline checks) and sync `TEST_PLAN.md` / `DECISIONS.md`.
+5. **`hat-5-ship` (Release & Deployment):** Finalize PWA manifest, Serwist offline caching, security headers, Vercel production build (`API_&_DEPLOYMENT.md`), and sync `README.md`.
 
 ## 2. Non-Negotiable Engineering Rules
 - **Zero Dummy Data / Zero Mock Logic:** Never ship placeholder stubs, `TODO` functions, fake calorie generators, or hardcoded dummy logs. Every Layer 1 catalog item (exercises, desi foods, bilingual chill messages, sports guides) must contain real, accurate, production-ready content.

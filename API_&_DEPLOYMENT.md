@@ -16,25 +16,23 @@
 ```bash
 # Public OAuth Client ID for client-side Google Drive appDataFolder sync only
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=""
-
 ```
 
-*Rule: Never store OAuth client secrets or private keys in this repository.*
+- *Rule: Never store OAuth client secrets or private keys in this repository.*
 
 ## 4. Vercel Deployment Configuration
 
-* **Platform:** Vercel (Free Hobby tier).
-* **Build Command:** `npm run build` (triggers Next.js production build + Serwist Service Worker generation).
-* **Output:** Standard Next.js static/edge output.
-* **Required HTTP Headers (`next.config.ts`):**
-* `Service-Worker-Allowed: /` and `Cache-Control: no-cache, no-store, must-revalidate` on `/sw.js` so PWA updates propagate cleanly.
-* Strict security headers: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `X-Frame-Options: DENY`.
-
-
+- **Platform:** Vercel (Free Hobby tier).
+- **Build Command:** `npm run build` (triggers Next.js production build, `next/font` self-hosted font bundling for `Inter` + `Noto Sans Devanagari`, and Serwist Service Worker generation).
+- **Output:** Standard Next.js static/edge output.
+- **Required HTTP Headers (`next.config.ts`):**
+  - `Service-Worker-Allowed: /` and `Cache-Control: no-cache, no-store, must-revalidate` on `/sw.js` so PWA updates propagate cleanly.
+  - Strict security headers: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `X-Frame-Options: DENY`.
 
 ## 5. Privacy & Zero-Telemetry Guarantee
 
-* Zero third-party analytics scripts, zero tracking cookies, and zero server-side logging of health metrics.
-* All personal metrics (BMI, food, sleep, sickness) remain strictly on the user's device unless the user explicitly exports a JSON file or opts into Phase 2 Google Drive `appDataFolder` sync.
+- Zero third-party analytics scripts, zero tracking cookies, and zero server-side logging of health metrics.
+- Zero runtime CDN font requests; `Inter` and `Noto Sans Devanagari` are bundled at build time via `next/font`.
+- All personal metrics (BMI, food, sleep, sickness) remain strictly on the user's device unless the user explicitly exports a JSON file or opts into Phase 2 Google Drive `appDataFolder` sync.
 
 ---

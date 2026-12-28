@@ -1,42 +1,55 @@
 # TASKS.md — Phased Vertical-Slice Implementation Checklist
 
-## Phase 0: Project Scaffold & Offline Shell
+## Hat 3 — Prototype (`hat-3-prototype`: Multi-Phase Vertical-Slice Build)
+
+### Phase 0: Project Scaffold & Offline Shell
 - [ ] Initialize Next.js (App Router) with strict TypeScript (`strict: true`) and Tailwind CSS.
+- [ ] Configure `next/font` build-time self-hosted `Inter` and `Noto Sans Devanagari` fonts (offline-safe in Airplane Mode).
 - [ ] Configure `Serwist` PWA manifest (`ThodaFit`, standalone mode, app icons) and service worker precaching.
-- [ ] Implement the 5 `data-theme` CSS variable palettes (`default`, `army`, `badminton`, `cricket`, `athletics`) in `globals.css` with zero red tokens.
+- [ ] Implement the 5 `data-theme` CSS variable palettes (`default`, `army`, `badminton`, `cricket`, `athletics` using warm terracotta `#B85A3A`) in `globals.css` with zero warning-red tokens.
 - [ ] Build the mobile-first layout shell and 3-tab bottom navigation (`Today`, `My Stuff`, `Profile`).
 
-## Phase 1: Runnable Core (`/src/core` + `Dexie.js`)
-- [ ] Define all strict interfaces in `/src/core/types/models.ts`.
-- [ ] Author production Layer 1 bilingual JSON catalogs (`exercises.json`, `desi_foods.json`, `messages.json`, `sports_guide.json`).
-- [ ] Implement pure engines: `bmiBmr.ts`, `chartGenerator.ts` (70-30 rule), `naturalSwap.ts`, `shadowBoxing.ts`, `catalogMerger.ts`.
-- [ ] Implement `/src/lib/db.ts` (`Dexie.js` 6-table schema) and `/src/lib/backup.ts` (JSON Export/Import).
-- [ ] Write and pass Vitest unit tests for all `/src/core/engines`.
+### Phase 1: Runnable Core (`/src/core` + `Dexie.js`)
+- [ ] Define all strict interfaces and discriminated unions in `/src/core/types/models.ts` (including prefixed IDs: `ex_`, `food_`, `msg_`, `sport_`).
+- [ ] Author bilingual UI dictionaries in `/src/core/i18n/en.ts` and `/src/core/i18n/hi.ts` (casual conversational Devanagari Hindi).
+- [ ] Author production Layer 1 bilingual JSON catalogs meeting locked minimums:
+  - [ ] `exercises.json` (≥ 30 items: all 6 equipment types, all 5 themes/general, ≥ 4 wrestler plate/band drills, ≥ 6 `low_battery` stretches, ≥ 4 `cooldown` yoga poses).
+  - [ ] `desi_foods.json` (≥ 40 items: everyday Indian home foods, ≥ 6 sweets, ≥ 2 supplements).
+  - [ ] `messages.json` (≥ 35 items: all triggers + `sport_fact` items for all 5 themes).
+  - [ ] `sports_guide.json` (4 starter sports: `tennis`, `badminton`, `cricket`, `boxing`).
+- [ ] Implement pure engines (zero browser/React/`Dexie`/`crypto.randomUUID()` calls): `bmiBmr.ts` (`cm`/`ft-in`, `age` 13–100, maintenance brackets, `1.0`/`1.2 g/kg` protein), `chartGenerator.ts` (70-30 rule, `YYYY-MM-DD` deterministic seed, `floor_only` fallback, 1 rotated wrestler drill), `naturalSwap.ts` (strict veg excluding eggs, proportional `qty × protein`), `shadowBoxing.ts`, `catalogMerger.ts` (non-destructive soft-hide via prefixed `hiddenDefaultIds`).
+- [ ] Implement `/src/lib/db.ts` (`Dexie.js` 6-table schema, local `YYYY-MM-DD` keys, UUID helper) and `/src/lib/backup.ts` (versioned JSON Export/Import validator).
 
-## Phase 2: Honest Onboarding Flow (`/onboarding`)
-- [ ] Build 4-step onboarding wizard (BMI/BMR with honest disclaimer → Veg/Non-Veg & activity → Equipment picker → Sport theme live preview).
+### Phase 2: Honest Onboarding Flow (`/onboarding`)
+- [ ] Build 4-step onboarding wizard (BMI/BMR with `cm`/`ft-in` toggle, `kg`, `age` 13–100, honest disclaimer → Veg/Non-Veg & `weeklyDays` brackets → Equipment picker → 5-theme live preview).
 - [ ] Wire auto-redirect from `/` to `/onboarding` when `profile` is empty, and back to `/` on save.
 
-## Phase 3: Tab 1 — Today Register (`/`)
-- [ ] Build `TopBar` (local SVG avatar, greeting, `EN / हिं` toggle, `SickMode` toggle).
-- [ ] Build `ChillMessageBanner` wired to triggers (sweets, sleep, return gap, low battery, sport facts).
-- [ ] Build `MoveCard` (70-30 checklist, `LowBatteryToggle`, auto-expanding `YogaCoolDownCard` + 2-min meditation timer).
-- [ ] Build `/src/lib/audioAdapter.ts` (Web Speech API + Web Audio API bell) and `ShadowBoxingModal`.
-- [ ] Build `EatCard` (calm macro bar, one-tap desi food chips, sweets celebration trigger, inline `NaturalSwapCard` for supplements).
-- [ ] Build `WalkAndSleepCard` (manual duration + 3 pace pills, 4–12 hr sleep slider).
+### Phase 3: Tab 1 — Today Register (`/`, Today-Only)
+- [ ] Build `TopBar` (local SVG avatar, greeting, `EN / हिं` toggle, sticky `profile.isSickMode` toggle hiding `MoveCard` only).
+- [ ] Build `ChillMessageBanner` wired to triggers (`sweets`, `long_sleep >= 8 hrs`, `return_gap >= 3` calendar days and never on first visit, `low_battery`, `sick_mode`, `natural_swap`, `workout_complete`, `walk_logged`, `greeting`, `sport_fact`).
+- [ ] Build `MoveCard` (70-30 checklist, `LowBatteryToggle` preserving checked normal IDs silently, auto-expanding `YogaCoolDownCard` + selectable `2–3 min` meditation timer).
+- [ ] Build `/src/lib/audioAdapter.ts` (Web Speech API + Web Audio API bell) and standalone `ShadowBoxingModal` (no auto-checked exercise).
+- [ ] Build `EatCard` (calm macro bar, one-tap desi food chips, sweets celebration trigger, inline proportional `NaturalSwapCard` for supplements, safe fallback for hidden/deleted historical food IDs).
+- [ ] Build `WalkAndSleepCard` (manual duration `1–300 min` + 3 pace pills, `4–12 hr` sleep slider).
 
-## Phase 4: Tab 2 (`My Stuff`) & Tab 3 (`Profile`)
-- [ ] Build `Khel Ki Pathshala` 1-minute sport guide reader inside `/my-stuff` (Tennis, Badminton, Cricket, Boxing in EN/HI).
-- [ ] Build Layer 2 customizer forms in `/my-stuff` (custom foods, custom exercises, custom messages, hide default toggles).
-- [ ] Build `/profile` (5 local SVG avatars, editable BMI/equipment/sport theme, Export/Import JSON buttons).
+### Phase 4: Tab 2 (`My Stuff`) & Tab 3 (`Profile`)
+- [ ] Build `Khel Ki Pathshala` 1-minute sport guide reader inside `/my-stuff` (4 decoupled starter guides: `tennis`, `badminton`, `cricket`, `boxing` in EN/HI).
+- [ ] Build Layer 2 customizer forms in `/my-stuff` (custom foods, custom exercises, custom messages, plus **hide and unhide/restore** toggles for Layer 1 defaults).
+- [ ] Build `/profile` (5 local SVG avatars, editable BMI/BMR/diet/activity/equipment/sport theme, JSON Export/Import buttons — zero empty Phase 2 Drive placeholder).
 
-## Phase 5: Offline QA & Vercel Release
-- [ ] Execute full `TEST_PLAN.md` (unit, integration, Airplane Mode offline reload, SpeechSynthesis fallback, corrupted backup handling).
-- [ ] Run `npm run typecheck` and `npm run build` with zero warnings or errors.
-- [ ] Deploy to Vercel and verify PWA installation on mobile Chrome/Safari.
+## Hat 4 — Harden (`hat-4-harden`: QA, Offline & Security Hardening)
+- [ ] Write and pass Vitest unit & integration tests for all `/src/core/engines`, `Dexie.js` daily log isolation, and backup round-trips.
+- [ ] Verify `/src/core` has zero forbidden imports (`window`, `document`, `localStorage`, `Dexie`, React, Next.js, `crypto.randomUUID()`).
+- [ ] Execute full `TEST_PLAN.md` (Airplane Mode offline reload across `/`, `/my-stuff`, `/profile`; SpeechSynthesis fallback; corrupted backup; extreme-input bounds).
+- [ ] Verify `npm run typecheck` and `npm run test` pass with zero errors.
 
-## Phase 6: Post-MVP (Optional BYOC & Android Port)
-- [ ] Add optional Google Drive `appDataFolder` sync adapter (`driveSyncAdapter.ts`) in Profile.
+## Hat 5 — Ship (`hat-5-ship`: Production Build & Vercel Release)
+- [ ] Verify `next.config.ts` security headers, `/sw.js` cache headers, and self-hosted font precaching.
+- [ ] Run `npm run build` with zero warnings or errors and verify local production server.
+- [ ] Deploy to Vercel Hobby tier and verify standalone PWA install on mobile Chrome/Safari.
+
+## Post-MVP (Deferred — Strictly Outside MVP)
+- [ ] Add optional Google Drive `appDataFolder` BYOC sync adapter (`driveSyncAdapter.ts`) in Profile.
 - [ ] Port UI shell to React Native + Expo reusing `/src/core` verbatim.
 
 ---
