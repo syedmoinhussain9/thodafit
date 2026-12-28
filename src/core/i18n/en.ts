@@ -6,7 +6,16 @@ export interface Dictionary {
     readonly tagline: string;
     readonly shortTagline: string;
     readonly offlineNote: string;
-    readonly footerLine: string;
+    readonly switchToDark: string;
+    readonly switchToLight: string;
+    readonly footerCopyright: string;
+    readonly privacyLink: string;
+    readonly shareLink: string;
+    readonly githubLink: string;
+    readonly linkCopied: string;
+    readonly shareUnavailable: string;
+    readonly privacyTitle: string;
+    readonly privacyPoints: readonly [string, string, string, string];
   };
   readonly nav: {
     readonly today: string;
@@ -143,7 +152,22 @@ export const en: Dictionary = {
     tagline: "0.1% better every day",
     shortTagline: "0.1% better",
     offlineNote: "Works offline on this device. Zero cloud, zero pressure.",
-    footerLine: "ThodaFit v0.1.0 · Offline & local-only on this device",
+    switchToDark: "Switch to dark mode",
+    switchToLight: "Switch to light mode",
+    footerCopyright:
+      "© 2026 S. M. Hussain. Designed for everyday consistency. Completely free & offline-first.",
+    privacyLink: "Privacy Policy",
+    shareLink: "Share App",
+    githubLink: "GitHub",
+    linkCopied: "Link copied!",
+    shareUnavailable: "Copy this page URL from your browser bar to share.",
+    privacyTitle: "Privacy Policy",
+    privacyPoints: [
+      "Local-only storage: your profile, daily logs, and custom items stay strictly inside this browser's IndexedDB on your device.",
+      "Zero tracking & zero ads: no analytics scripts, no cookies, no GPS, no step sensors, and no push notifications.",
+      "Zero backend servers: ThodaFit never uploads or sees your health data.",
+      "Full data control: export a JSON backup anytime or clear site data from your browser to delete everything.",
+    ],
   },
   nav: {
     today: "Today",

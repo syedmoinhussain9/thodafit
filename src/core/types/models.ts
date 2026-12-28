@@ -2,6 +2,7 @@
 // Zero browser, DOM, React, Next.js, Dexie, or crypto imports.
 
 export type Language = "en" | "hi";
+export type ColorMode = "light" | "dark";
 export type Sex = "male" | "female";
 export type DietType = "veg" | "non_veg";
 export type HeightUnit = "cm" | "ft_in";
@@ -189,6 +190,7 @@ export interface CustomMessage {
 export interface Preferences {
   readonly id: "prefs";
   readonly hiddenDefaultIds: readonly DefaultCatalogId[];
+  readonly colorMode?: ColorMode;
 }
 
 // ---- Merged Runtime View Models ----

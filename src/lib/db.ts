@@ -1,6 +1,7 @@
 import Dexie, { type Table } from "dexie";
 import { pickHigherPriorityTrigger } from "@/core/engines/catalogMerger";
 import type {
+  ColorMode,
   CustomExercise,
   CustomFood,
   CustomMessage,
@@ -15,7 +16,7 @@ import type {
 } from "@/core/types/models";
 import { diffCalendarDays, formatLocalDateKey } from "@/lib/date";
 import { createId } from "@/lib/id";
-import { syncThemeCache } from "@/lib/themeCache";
+import { syncColorModeCache, syncThemeCache } from "@/lib/themeCache";
 
 export class ThodaFitDatabase extends Dexie {
   profile!: Table<Profile, "user">;
@@ -242,12 +243,34 @@ export async function toggleHiddenDefaultId(
     };
     const exists = current.hiddenDefaultIds.includes(id);
     const updated: Preferences = {
+      ...current,
       id: "prefs",
       hiddenDefaultIds: exists
         ? current.hiddenDefaultIds.filter((item) => item !== id)
         : [...current.hiddenDefaultIds, id],
     };
     await db.preferences.put(updated);
+    return updated;
+  });
+}
+
+export async function setColorModePreference(
+  mode: ColorMode
+): Promise<Preferences> {
+  return db.transaction("rw", db.preferences, async () => {
+    const current: Preferences = (await db.preferences.get("prefs")) ?? {
+      id: "prefs",
+      hiddenDefaultIds: [],
+    };
+    const updated: Preferences = {
+      ...current,
+      id: "prefs",
+      colorMode: mode,
+    };
+    await db.preferences.put(updated);
+    if (typeof window !== "undefined") {
+      syncColorModeCache(mode);
+    }
     return updated;
   });
 }

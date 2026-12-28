@@ -46,6 +46,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="default"
+      data-mode="light"
       className={`${inter.variable} ${notoDevanagari.variable}`}
       suppressHydrationWarning
     >

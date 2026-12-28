@@ -8,6 +8,7 @@ import {
   db,
   deleteFoodEntry,
   saveProfile,
+  setColorModePreference,
   setDailyLowBattery,
   toggleExerciseCompletion,
   toggleHiddenDefaultId,
@@ -139,10 +140,13 @@ describe("Dexie ThodaFitDB integration", () => {
     expect(updated.foodEntries.map((e) => e.entryId)).toEqual(["entry-b"]);
   });
 
-  it("toggles hide and unhide on prefixed default IDs", async () => {
+  it("toggles hide and unhide on prefixed default IDs while preserving colorMode", async () => {
+    await setColorModePreference("dark");
     const hidden = await toggleHiddenDefaultId("food_roti");
     expect(hidden.hiddenDefaultIds).toEqual(["food_roti"]);
+    expect(hidden.colorMode).toBe("dark");
     const restored = await toggleHiddenDefaultId("food_roti");
     expect(restored.hiddenDefaultIds).toEqual([]);
+    expect(restored.colorMode).toBe("dark");
   });
 });

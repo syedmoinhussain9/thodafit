@@ -25,6 +25,30 @@ Warning red (`#EF4444`, `#DC2626`, `#B91C1C`, etc.) is strictly banned across al
 | `--progress-fill` | `#3E7C59` | `#4B5D3B` | `#1F7A5A` | `#2E6F40` | `#B85A3A` |
 | `--progress-over` | `#7B8794` | `#757C70` | `#6B7F76` | `#757D73` | `#847570` |
 
+### Dark Mode Semantic Tokens (`html[data-mode="dark"]`, Orthogonal to `data-theme`)
+Calm, low-glare dark surfaces (`color-scheme: dark`, zero warning red) paired with each of the 5 sport themes:
+
+| Token | `default` | `army` | `badminton` | `cricket` | `athletics` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `--bg-surface` | `#111513` | `#121410` | `#0F1614` | `#121511` | `#161211` |
+| `--bg-card` | `#181E1B` | `#1A1D17` | `#16201D` | `#191E18` | `#1F1A18` |
+| `--bg-muted` | `#212925` | `#232720` | `#1E2C27` | `#222921` | `#2A2320` |
+| `--border-subtle` | `#2B3630` | `#31372C` | `#293B35` | `#30392E` | `#3B302C` |
+| `--divider` | `#242E29` | `#282D24` | `#21302B` | `#272F25` | `#302724` |
+| `--text-main` | `#E8EEEA` | `#EAEDE7` | `#E6F0EC` | `#E9ECE7` | `#F0E9E6` |
+| `--text-muted` | `#9EB0A5` | `#A6AD9F` | `#9BB3A9` | `#A2ABA0` | `#B7A8A2` |
+| `--accent-primary` | `#5AA378` | `#7C9464` | `#45A882` | `#579F68` | `#D47654` |
+| `--accent-hover` | `#6AB589` | `#8CA474` | `#56BB94` | `#67B079` | `#E08463` |
+| `--accent-on-primary` | `#0D1611` | `#10140D` | `#0C1612` | `#0D140F` | `#1A0F0B` |
+| `--accent-soft` | `#1D3026` | `#252E1E` | `#163228` | `#1C2F20` | `#38221A` |
+| `--accent-soft-text` | `#A5DFBC` | `#C2D6AE` | `#9EE3C6` | `#A9E0B5` | `#F3B8A2` |
+| `--focus-ring` | `#6AB589` | `#8CA474` | `#56BB94` | `#67B079` | `#E08463` |
+| `--progress-track` | `#26312B` | `#2A3025` | `#23332D` | `#253024` | `#342824` |
+| `--progress-fill` | `#5AA378` | `#7C9464` | `#45A882` | `#579F68` | `#D47654` |
+| `--progress-over` | `#7F8D85` | `#868C80` | `#7A8E86` | `#828B80` | `#968781` |
+
+*Pre-paint mode script reads `localStorage("thodafit_mode")`, falls back to `prefers-color-scheme: dark`, and defaults to `"light"` before hydration so dark mode never flashes white.*
+
 ## 3. Lightweight Theme Motifs (Inline Vector / CSS Only — Zero Photos)
 Each theme applies a subtle (`opacity: 0.08–0.14`), non-distracting header strip or divider accent via `ThemeMotif.tsx` / CSS gradients—zero raster images or photographic backgrounds:
 - **`default` (Chill):** Clean notebook top margin rule (1px `--divider` + soft dot grid edge accent).

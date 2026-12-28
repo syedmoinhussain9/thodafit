@@ -7,6 +7,7 @@
 
 :root,
 html[data-theme="default"] {
+  color-scheme: light;
   --bg-surface: #f8f9f7;
   --bg-card: #ffffff;
   --bg-muted: #eef1ee;
@@ -99,6 +100,108 @@ html[data-theme="athletics"] {
   --progress-track: #ebded8;
   --progress-fill: #b85a3a;
   --progress-over: #847570;
+}
+
+/* Calm, low-glare Dark Mode palettes orthogonal to the 5 sport themes (zero warning red) */
+html[data-mode="dark"],
+html[data-mode="dark"][data-theme="default"] {
+  color-scheme: dark;
+  --bg-surface: #111513;
+  --bg-card: #181e1b;
+  --bg-muted: #212925;
+  --border-subtle: #2b3630;
+  --divider: #242e29;
+  --text-main: #e8eeea;
+  --text-muted: #9eb0a5;
+  --accent-primary: #5aa378;
+  --accent-hover: #6ab589;
+  --accent-on-primary: #0d1611;
+  --accent-soft: #1d3026;
+  --accent-soft-text: #a5dfbc;
+  --focus-ring: #6ab589;
+  --progress-track: #26312b;
+  --progress-fill: #5aa378;
+  --progress-over: #7f8d85;
+}
+
+html[data-mode="dark"][data-theme="army"] {
+  color-scheme: dark;
+  --bg-surface: #121410;
+  --bg-card: #1a1d17;
+  --bg-muted: #232720;
+  --border-subtle: #31372c;
+  --divider: #282d24;
+  --text-main: #eaede7;
+  --text-muted: #a6ad9f;
+  --accent-primary: #7c9464;
+  --accent-hover: #8ca474;
+  --accent-on-primary: #10140d;
+  --accent-soft: #252e1e;
+  --accent-soft-text: #c2d6ae;
+  --focus-ring: #8ca474;
+  --progress-track: #2a3025;
+  --progress-fill: #7c9464;
+  --progress-over: #868c80;
+}
+
+html[data-mode="dark"][data-theme="badminton"] {
+  color-scheme: dark;
+  --bg-surface: #0f1614;
+  --bg-card: #16201d;
+  --bg-muted: #1e2c27;
+  --border-subtle: #293b35;
+  --divider: #21302b;
+  --text-main: #e6f0ec;
+  --text-muted: #9bb3a9;
+  --accent-primary: #45a882;
+  --accent-hover: #56bb94;
+  --accent-on-primary: #0c1612;
+  --accent-soft: #163228;
+  --accent-soft-text: #9ee3c6;
+  --focus-ring: #56bb94;
+  --progress-track: #23332d;
+  --progress-fill: #45a882;
+  --progress-over: #7a8e86;
+}
+
+html[data-mode="dark"][data-theme="cricket"] {
+  color-scheme: dark;
+  --bg-surface: #121511;
+  --bg-card: #191e18;
+  --bg-muted: #222921;
+  --border-subtle: #30392e;
+  --divider: #272f25;
+  --text-main: #e9ece7;
+  --text-muted: #a2aba0;
+  --accent-primary: #579f68;
+  --accent-hover: #67b079;
+  --accent-on-primary: #0d140f;
+  --accent-soft: #1c2f20;
+  --accent-soft-text: #a9e0b5;
+  --focus-ring: #67b079;
+  --progress-track: #253024;
+  --progress-fill: #579f68;
+  --progress-over: #828b80;
+}
+
+html[data-mode="dark"][data-theme="athletics"] {
+  color-scheme: dark;
+  --bg-surface: #161211;
+  --bg-card: #1f1a18;
+  --bg-muted: #2a2320;
+  --border-subtle: #3b302c;
+  --divider: #302724;
+  --text-main: #f0e9e6;
+  --text-muted: #b7a8a2;
+  --accent-primary: #d47654;
+  --accent-hover: #e08463;
+  --accent-on-primary: #1a0f0b;
+  --accent-soft: #38221a;
+  --accent-soft-text: #f3b8a2;
+  --focus-ring: #e08463;
+  --progress-track: #342824;
+  --progress-fill: #d47654;
+  --progress-over: #968781;
 }
 
 @theme inline {
@@ -194,4 +297,8 @@ dialog::backdrop {
   backdrop-filter: blur(2px);
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+html[data-mode="dark"] dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.62);
 }

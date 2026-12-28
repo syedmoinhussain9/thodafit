@@ -24,8 +24,8 @@
 │   │       └── page.tsx          # Tab 3: Avatars, honest metrics, preferences, JSON backup
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── AppHeader.tsx     # Slim sticky brand header (pure props: lang, isOnboarding)
-│   │   │   ├── AppFooter.tsx     # Quiet scrollable v0.1.0 local-only footer (pure props: lang)
+│   │   │   ├── AppHeader.tsx     # Slim sticky brand header (pure props: lang, isOnboarding, colorMode, onToggleColorMode)
+│   │   │   ├── AppFooter.tsx     # Two-line MuTimer-style footer + native <dialog> Privacy modal + Share fallback
 │   │   │   ├── AppShell.tsx      # Max-w-md centered container, Dexie hydration gate, BottomNav visibility
 │   │   │   ├── BottomNav.tsx     # Persistent 64px 3-tab nav with safe-area-inset-bottom
 │   │   │   ├── ErrorFallback.tsx # Calm neutral error/IndexedDB-unavailable recovery card
@@ -299,6 +299,7 @@ export interface CustomMessage {
 export interface Preferences {
   readonly id: "prefs";
   readonly hiddenDefaultIds: readonly DefaultCatalogId[];
+  readonly colorMode?: ColorMode;         // optional, backward-compatible with v1 backups
 }
 
 // ---- Merged Runtime View Models (Produced by catalogMerger.ts) ----

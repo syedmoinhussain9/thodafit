@@ -27,7 +27,7 @@ import {
 } from "@/core/types/models";
 import { isValidLocalDateKey } from "@/lib/date";
 import { db } from "@/lib/db";
-import { syncThemeCache } from "@/lib/themeCache";
+import { syncColorModeCache, syncThemeCache } from "@/lib/themeCache";
 
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 const PREFIXED_ID_REGEX = /^(ex|food|msg|sport)_[a-zA-Z0-9_-]+$/;
@@ -225,8 +225,13 @@ function isCustomMessage(value: unknown): value is CustomMessage {
 
 function isPreferences(value: unknown): value is Preferences {
   if (!isPlainObject(value)) return false;
+  const colorModeOk =
+    value.colorMode === undefined ||
+    value.colorMode === "light" ||
+    value.colorMode === "dark";
   return (
     value.id === "prefs" &&
+    colorModeOk &&
     Array.isArray(value.hiddenDefaultIds) &&
     value.hiddenDefaultIds.every(
       (id): id is DefaultCatalogId =>
@@ -396,8 +401,13 @@ export async function importBackupV1(backup: BackupV1): Promise<void> {
     }
   );
 
-  if (typeof window !== "undefined" && backup.data.profile) {
-    syncThemeCache(backup.data.profile.sportTheme, backup.data.profile.lang);
+  if (typeof window !== "undefined") {
+    if (backup.data.profile) {
+      syncThemeCache(backup.data.profile.sportTheme, backup.data.profile.lang);
+    }
+    if (backup.data.preferences.colorMode) {
+      syncColorModeCache(backup.data.preferences.colorMode);
+    }
   }
 }
 

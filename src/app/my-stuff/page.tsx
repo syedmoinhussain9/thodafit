@@ -92,6 +92,7 @@ export default function MyStuffPage() {
       };
       const removeSet = new Set<string>(idsToRestore);
       await db.preferences.put({
+        ...current,
         id: "prefs",
         hiddenDefaultIds: current.hiddenDefaultIds.filter(
           (id) => !removeSet.has(id)

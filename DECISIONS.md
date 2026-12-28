@@ -100,4 +100,9 @@
 - **Decision:** Add pure-props `AppHeader.tsx` (`sticky top-0`, `h-12`, semantic theme surface/border/accent tokens, inline SVG mark, non-link on `/onboarding` and `<Link href="/">` on main tabs) and non-sticky `AppFooter.tsx` (`ThodaFit v0.1.0` local-only note, zero links), plus trim `ThemeMotif` from `h-10` to `h-7` and add `scroll-padding-top`.
 - **Consequences:** Consistent edge-to-edge brand framing across desktop and mobile (`360px`), 19px clean clearance above `BottomNav`, zero horizontal overflow, and full theme reactivity with zero Dexie coupling inside layout chrome.
 
+## ADR-021: Orthogonal `data-mode="light" | "dark"`, MuTimer-Style Footer & `KhelKiPathshala` 2×2 Grid
+- **Context:** Users wanted a low-glare dark mode without duplicating sport theme logic, a cleaner MuTimer-style footer (`© 2026 S. M. Hussain`, Privacy Policy, Share App, GitHub), and the `Badminton` pill was wrapping mid-word (`Badminto / n`) inside the `max-w-md` container because `sm:grid-cols-4` fired at `640px` viewport width despite the fixed `416px` card width.
+- **Decision:** Store optional `colorMode?: "light" | "dark"` on `Preferences` (zero Dexie schema bump, backward-compatible with `schemaVersion: 1` backups), mirror to `themeCache` with `prefers-color-scheme: dark` pre-paint fallback (`data-mode`), add Sun/Moon toggle in `AppHeader` (hiding tagline pill on `< 640px`), replace `AppFooter` with two-line centered attribution (`© 2026 S. M. Hussain`, omitting "open-source" while repo is private), native `<dialog>` Privacy modal, `navigator.share` → clipboard → manual fallback, public GitHub profile link (`https://github.com/syedmoinhussain9`), and lock `KhelKiPathshala` pills to `grid-cols-2` + `whitespace-nowrap`.
+- **Consequences:** All 10 theme × mode combinations render cleanly with zero flash, `Badminton` stays on one line across `360px` and `1280px`, and legacy v1 backups remain valid.
+
 ---

@@ -174,4 +174,60 @@ describe("backup.ts validation and atomic import", () => {
     const after = await db.profile.get("user");
     expect(after?.name).toBe("Priya");
   });
+
+  it("accepts legacy v1 backups without colorMode as well as backups with colorMode: dark", () => {
+    const legacy = parseBackupJson(
+      JSON.stringify({
+        app: "thodafit",
+        schemaVersion: 1,
+        exportedAt: "2026-12-28T00:00:00Z",
+        data: {
+          profile: null,
+          dailyLogs: [],
+          customFoods: [],
+          customExercises: [],
+          customMessages: [],
+          preferences: { id: "prefs", hiddenDefaultIds: [] },
+        },
+      })
+    );
+    expect(legacy.ok).toBe(true);
+
+    const withDark = parseBackupJson(
+      JSON.stringify({
+        app: "thodafit",
+        schemaVersion: 1,
+        exportedAt: "2026-12-28T00:00:00Z",
+        data: {
+          profile: null,
+          dailyLogs: [],
+          customFoods: [],
+          customExercises: [],
+          customMessages: [],
+          preferences: { id: "prefs", hiddenDefaultIds: [], colorMode: "dark" },
+        },
+      })
+    );
+    expect(withDark.ok).toBe(true);
+    if (withDark.ok) {
+      expect(withDark.value.data.preferences.colorMode).toBe("dark");
+    }
+
+    const invalidMode = parseBackupJson(
+      JSON.stringify({
+        app: "thodafit",
+        schemaVersion: 1,
+        exportedAt: "2026-12-28T00:00:00Z",
+        data: {
+          profile: null,
+          dailyLogs: [],
+          customFoods: [],
+          customExercises: [],
+          customMessages: [],
+          preferences: { id: "prefs", hiddenDefaultIds: [], colorMode: "neon" },
+        },
+      })
+    );
+    expect(invalidMode).toEqual({ ok: false, reason: "invalid_schema" });
+  });
 });

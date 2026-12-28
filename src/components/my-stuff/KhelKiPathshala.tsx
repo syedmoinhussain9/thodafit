@@ -41,7 +41,7 @@ export function KhelKiPathshala({
       <div
         role="group"
         aria-label={dict.myStuff.guidesTab}
-        className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+        className="grid grid-cols-2 gap-2"
       >
         {guides.map((guide) => {
           const active = guide.sportId === activeGuide.sportId;
@@ -51,7 +51,7 @@ export function KhelKiPathshala({
               type="button"
               aria-pressed={active}
               onClick={() => onSelectSport(guide.sportId)}
-              className={`tap-target rounded-xl border px-3 py-2 text-[14px] font-semibold leading-[1.4] transition-colors ${
+              className={`tap-target whitespace-nowrap rounded-xl border px-3 py-2 text-[14px] font-semibold leading-[1.4] transition-colors ${
                 active
                   ? "border-accent bg-accent-soft text-accent-soft-text"
                   : "border-border-subtle bg-card text-main hover:bg-muted-surface"
