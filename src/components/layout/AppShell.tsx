@@ -3,6 +3,8 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
+import { AppFooter } from "@/components/layout/AppFooter";
+import { AppHeader } from "@/components/layout/AppHeader";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { ErrorFallback } from "@/components/layout/ErrorFallback";
 import { PageSkeleton } from "@/components/layout/PageSkeleton";
@@ -90,14 +92,16 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <div className="min-h-dvh w-full bg-surface text-main">
+      <AppHeader lang={activeLang} isOnboarding={isOnboardingRoute} />
       <main
-        className={`mx-auto w-full max-w-md px-4 pt-4 ${
+        className={`mx-auto w-full max-w-md px-4 pt-3 ${
           showBottomNav
             ? "pb-[calc(88px+env(safe-area-inset-bottom,0px))]"
             : "pb-[calc(28px+env(safe-area-inset-bottom,0px))]"
         }`}
       >
         {renderContent()}
+        <AppFooter lang={activeLang} />
       </main>
       {showBottomNav && <BottomNav lang={activeLang} />}
     </div>

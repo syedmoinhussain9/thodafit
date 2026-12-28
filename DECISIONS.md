@@ -95,4 +95,9 @@
 - **Decision:** Replace the raw `<script>` with `<Script id="thodafit-theme-cache" strategy="beforeInteractive">{PRE_PAINT_THEME_SCRIPT}</Script>` from `next/script`. Confirmed via disk scan, `git log --all`, `public/sw.js`, and fresh headless Chromium (`chrome-headless-shell-1259`) on clean `.next` that `PersistentHeader.tsx` does not exist anywhere in this repo — the `PPR` error came from stale browser cache / an earlier Service Worker registered on `localhost:3000`.
 - **Consequences:** Zero console errors, zero runtime exceptions, and zero CSP errors across both `dev` and `prod` in fresh headless Chromium while preserving pre-paint `data-theme` application. Note for `/hat-4-harden`: Chromium flagged `notifications` as an unrecognized feature inside `Permissions-Policy`.
 
+## ADR-020: Slim Sticky `AppHeader` Branding & Quiet Scrollable `AppFooter`
+- **Context:** The original headerless shell felt unanchored on desktop viewports (`1280px`) and showed only small subtitle branding during `/onboarding`, with no quiet local-only version line at the bottom of the register.
+- **Decision:** Add pure-props `AppHeader.tsx` (`sticky top-0`, `h-12`, semantic theme surface/border/accent tokens, inline SVG mark, non-link on `/onboarding` and `<Link href="/">` on main tabs) and non-sticky `AppFooter.tsx` (`ThodaFit v0.1.0` local-only note, zero links), plus trim `ThemeMotif` from `h-10` to `h-7` and add `scroll-padding-top`.
+- **Consequences:** Consistent edge-to-edge brand framing across desktop and mobile (`360px`), 19px clean clearance above `BottomNav`, zero horizontal overflow, and full theme reactivity with zero Dexie coupling inside layout chrome.
+
 ---

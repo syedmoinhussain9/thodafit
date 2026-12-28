@@ -4,7 +4,9 @@ export interface Dictionary {
   readonly app: {
     readonly name: string;
     readonly tagline: string;
+    readonly shortTagline: string;
     readonly offlineNote: string;
+    readonly footerLine: string;
   };
   readonly nav: {
     readonly today: string;
@@ -139,7 +141,9 @@ export const en: Dictionary = {
   app: {
     name: "ThodaFit",
     tagline: "0.1% better every day",
+    shortTagline: "0.1% better",
     offlineNote: "Works offline on this device. Zero cloud, zero pressure.",
+    footerLine: "ThodaFit v0.1.0 · Offline & local-only on this device",
   },
   nav: {
     today: "Today",

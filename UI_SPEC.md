@@ -1,6 +1,9 @@
 # UI_SPEC.md — Screens, Hierarchy, Data Boundaries & State Matrix
 
-## 1. Route Inventory
+## 1. Route Inventory & Persistent Chrome
+- **Persistent Top Header (`AppHeader`):** Slim sticky `48px` bar (`safe-area-inset-top`) rendered on all routes with inline SVG mark + `ThodaFit` wordmark (`<Link href="/">` on main tabs; non-link header on `/onboarding`) and compact bilingual pill (`0.1% better` / `0.1% बेहतर`).
+- **Quiet Scrollable Footer (`AppFooter`):** Single-line non-sticky `ThodaFit v0.1.0 · Offline & local-only on this device` (casual Hindi equivalent) at the bottom of the scrollable column, clearing `BottomNav` cleanly.
+
 | Route | Purpose | Access Rule | BottomNav |
 | :--- | :--- | :--- | :---: |
 | `/onboarding` | 4-step honest setup | Shown when `profile` resolves to `null`. Redirects to `/` once saved. | Hidden |

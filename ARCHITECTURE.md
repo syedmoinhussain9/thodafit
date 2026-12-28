@@ -24,11 +24,13 @@
 │   │       └── page.tsx          # Tab 3: Avatars, honest metrics, preferences, JSON backup
 │   ├── components/
 │   │   ├── layout/
+│   │   │   ├── AppHeader.tsx     # Slim sticky brand header (pure props: lang, isOnboarding)
+│   │   │   ├── AppFooter.tsx     # Quiet scrollable v0.1.0 local-only footer (pure props: lang)
 │   │   │   ├── AppShell.tsx      # Max-w-md centered container, Dexie hydration gate, BottomNav visibility
 │   │   │   ├── BottomNav.tsx     # Persistent 64px 3-tab nav with safe-area-inset-bottom
 │   │   │   ├── ErrorFallback.tsx # Calm neutral error/IndexedDB-unavailable recovery card
 │   │   │   ├── PageSkeleton.tsx  # Neutral async Dexie hydration skeleton (prevents route flash)
-│   │   │   └── ThemeMotif.tsx    # Lightweight inline SVG/CSS motif accents per theme
+│   │   │   └── ThemeMotif.tsx    # Lightweight inline SVG/CSS motif accents per theme (h-7)
 │   │   ├── avatars/
 │   │   │   └── AvatarIcon.tsx    # 5 inline local SVG avatars (no raster images)
 │   │   ├── onboarding/

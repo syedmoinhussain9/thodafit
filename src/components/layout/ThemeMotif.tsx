@@ -2,7 +2,7 @@ export function ThemeMotif() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative h-10 w-full overflow-hidden rounded-t-2xl border-b border-divider"
+      className="pointer-events-none relative h-7 w-full overflow-hidden rounded-t-2xl border-b border-divider"
     >
       {/* Default: soft dot-grid notebook margin */}
       <div className="motif-notebook-bar absolute inset-0 opacity-60 [html[data-theme='army']_&]:hidden [html[data-theme='athletics']_&]:hidden [html[data-theme='badminton']_&]:hidden [html[data-theme='cricket']_&]:hidden" />

@@ -4,7 +4,9 @@ export const hi: Dictionary = {
   app: {
     name: "ThodaFit",
     tagline: "रोज़ बस 0.1% बेहतर",
+    shortTagline: "0.1% बेहतर",
     offlineNote: "ये ऐप बिना इंटरनेट इसी फोन पर चलता है। न लॉगिन, न टेंशन।",
+    footerLine: "ThodaFit v0.1.0 · ऑफ़लाइन और सिर्फ़ इसी फोन पर",
   },
   nav: {
     today: "आज",
