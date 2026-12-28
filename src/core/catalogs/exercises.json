@@ -1,0 +1,410 @@
+[
+  {
+    "id": "ex_bodyweight_squat",
+    "name": { "en": "Bodyweight Squats", "hi": "नॉर्मल स्क्वैट्स" },
+    "description": {
+      "en": "Sit back slowly like you're finding a chair, then stand up tall. Keep heels flat.",
+      "hi": "जैसे पीछे कुर्सी पर बैठ रहे हो वैसे नीचे जाओ, फिर आराम से खड़े हो जाओ। एड़ी ज़मीन पर रखो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "normal",
+    "sportTags": ["general", "athletics"],
+    "repsOrDuration": { "en": "12 reps", "hi": "12 बार" }
+  },
+  {
+    "id": "ex_pushup_floor",
+    "name": { "en": "Regular or Knee Push-ups", "hi": "पुश-अप्स (नॉर्मल या घुटनों पर)" },
+    "description": {
+      "en": "Lower chest steadily toward the floor and push back up. Knees on the floor is totally fine.",
+      "hi": "सीने को धीरे-धीरे फ़र्श के पास लाओ और ऊपर धकेलो। घुटने ज़मीन पर रखकर भी कर सकते हो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "normal",
+    "sportTags": ["general", "army"],
+    "repsOrDuration": { "en": "8–12 reps", "hi": "8–12 बार" }
+  },
+  {
+    "id": "ex_wall_pushup",
+    "name": { "en": "Wall Push-ups", "hi": "दीवार पर पुश-अप्स" },
+    "description": {
+      "en": "Stand an arm's length from a wall, lean chest in slowly, and push away with straight body.",
+      "hi": "दीवार से एक हाथ की दूरी पर खड़े हो, आराम से आगे झुको और फिर धक्का देकर पीछे आओ।"
+    },
+    "equipmentIds": ["wall"],
+    "category": "normal",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "15 reps", "hi": "15 बार" }
+  },
+  {
+    "id": "ex_wall_sit",
+    "name": { "en": "Wall Sit Hold", "hi": "वॉल सिट (दीवार के सहारे)" },
+    "description": {
+      "en": "Slide your back down a wall until thighs feel firm work. Breathe calmly, don't hold your breath.",
+      "hi": "पीठ दीवार से लगाकर नीचे बैठो जब तक जाँघों में हल्का जोर आए। साँस नॉर्मल रखो।"
+    },
+    "equipmentIds": ["wall"],
+    "category": "normal",
+    "sportTags": ["general", "badminton", "cricket"],
+    "repsOrDuration": { "en": "30 sec", "hi": "30 सेकंड" }
+  },
+  {
+    "id": "ex_chair_squat",
+    "name": { "en": "Chair Stand-Ups", "hi": "कुर्सी से उठक-बैठक" },
+    "description": {
+      "en": "Tap your hips lightly on a sturdy chair and stand straight back up without swinging arms.",
+      "hi": "मज़बूत कुर्सी को बस हल्का टच करके बिना हाथ झटके खड़े हो जाओ।"
+    },
+    "equipmentIds": ["chair"],
+    "category": "normal",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "12 reps", "hi": "12 बार" }
+  },
+  {
+    "id": "ex_chair_dip",
+    "name": { "en": "Chair Tricep Dips", "hi": "कुर्सी पर ट्राइसेप डिप्स" },
+    "description": {
+      "en": "Hands on the front edge of a steady chair, bend elbows slightly and press back up comfortably.",
+      "hi": "मज़बूत कुर्सी के किनारे हाथ रखो, कोहनियाँ थोड़ी मोड़ो और आराम से ऊपर उठो।"
+    },
+    "equipmentIds": ["chair"],
+    "category": "normal",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "10 reps", "hi": "10 बार" }
+  },
+  {
+    "id": "ex_glute_bridge",
+    "name": { "en": "Floor Glute Bridge", "hi": "ग्लूट ब्रिज" },
+    "description": {
+      "en": "Lie on your back, knees bent. Lift hips up smoothly, pause for a second, and lower gently.",
+      "hi": "पीठ के बल लेटो, घुटने मोड़ो। कमर को ऊपर उठाओ, 1 सेकंड रुको और धीरे से नीचे लाओ।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "normal",
+    "sportTags": ["general", "athletics"],
+    "repsOrDuration": { "en": "12 reps", "hi": "12 बार" }
+  },
+  {
+    "id": "ex_plank_hold",
+    "name": { "en": "Forearm Plank", "hi": "प्लैंक होल्ड" },
+    "description": {
+      "en": "Hold a straight line from shoulders to heels (or knees). Quiet core, steady breath.",
+      "hi": "कंधों से एड़ी (या घुटनों) तक शरीर सीधा रखो। पेट हल्का टाइट, साँस आराम से।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "normal",
+    "sportTags": ["general", "army"],
+    "repsOrDuration": { "en": "30 sec", "hi": "30 सेकंड" }
+  },
+  {
+    "id": "ex_db_row",
+    "name": { "en": "Bent-Over Dumbbell Row", "hi": "डंबल रो" },
+    "description": {
+      "en": "Hinge forward slightly with a flat back and pull dumbbells gently toward your waist.",
+      "hi": "कमर सीधी रखकर थोड़ा आगे झुको और डंबल को आराम से कमर की तरफ़ खींचो।"
+    },
+    "equipmentIds": ["dumbbells"],
+    "category": "normal",
+    "sportTags": ["general", "cricket"],
+    "repsOrDuration": { "en": "10 each / 12 reps", "hi": "12 बार" }
+  },
+  {
+    "id": "ex_db_overhead_press",
+    "name": { "en": "Dumbbell Shoulder Press", "hi": "डंबल शोल्डर प्रेस" },
+    "description": {
+      "en": "Press dumbbells overhead smoothly without arching your lower back, then lower with control.",
+      "hi": "कमर ज़्यादा मोड़े बिना डंबल को सिर के ऊपर ले जाओ और धीरे-धीरे नीचे लाओ।"
+    },
+    "equipmentIds": ["dumbbells"],
+    "category": "normal",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "10 reps", "hi": "10 बार" }
+  },
+  {
+    "id": "ex_army_step_ups",
+    "name": { "en": "Steady Chair Step-Ups", "hi": "चेयर स्टेप-अप्स" },
+    "description": {
+      "en": "Step firmly onto a low, rock-steady chair and control the step down. Switch leading legs.",
+      "hi": "मज़बूत कुर्सी पर आराम से एक पैर रखकर ऊपर चढ़ो और धीरे से उतरो। पैर बदलते रहो।"
+    },
+    "equipmentIds": ["chair"],
+    "category": "normal",
+    "sportTags": ["army"],
+    "repsOrDuration": { "en": "10 each leg", "hi": "10-10 हर पैर" }
+  },
+  {
+    "id": "ex_army_march",
+    "name": { "en": "Brisk High-Knee March", "hi": "तेज़ हाई-नी मार्च" },
+    "description": {
+      "en": "Drive knees up to waist height in place at a steady rhythm—silent landing on your toes.",
+      "hi": "अपनी जगह पर घुटने कमर तक उठाकर लय में मार्च करो। पंजों पर हल्का लैंड करो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "normal",
+    "sportTags": ["army", "athletics"],
+    "repsOrDuration": { "en": "45 sec", "hi": "45 सेकंड" }
+  },
+  {
+    "id": "ex_badminton_lunge",
+    "name": { "en": "Court Reach Lunges", "hi": "कोर्ट रीच लंजेस" },
+    "description": {
+      "en": "Take a smooth diagonal step forward like reaching a drop shot at the net, then push back.",
+      "hi": "जैसे नेट पर ड्रॉप शॉट उठाने जा रहे हो, वैसे तिरछा कदम रखो और वापस आओ।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "normal",
+    "sportTags": ["badminton"],
+    "repsOrDuration": { "en": "8 each side", "hi": "8-8 हर साइड" }
+  },
+  {
+    "id": "ex_badminton_shuffle",
+    "name": { "en": "Side-to-Side Footwork Shuffle", "hi": "साइड फुटवर्क शफल" },
+    "description": {
+      "en": "Stay light on your feet and shuffle two quick steps left and right across the room.",
+      "hi": "पैरों पर हल्के रहो और दो फुर्तीले कदम बाएँ, दो कदम दाएँ चलो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "normal",
+    "sportTags": ["badminton"],
+    "repsOrDuration": { "en": "40 sec", "hi": "40 सेकंड" }
+  },
+  {
+    "id": "ex_cricket_rotational_twist",
+    "name": { "en": "Standing Torso Rotations", "hi": "स्टैंडिंग बैट स्विंग ट्विस्ट" },
+    "description": {
+      "en": "Hold a light dumbbell or clasp hands and rotate smoothly through your upper back like a cover drive.",
+      "hi": "हाथ जोड़कर या हल्का डंबल पकड़कर कवर ड्राइव की तरह ऊपर के शरीर को आराम से घुमाओ।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "normal",
+    "sportTags": ["cricket"],
+    "repsOrDuration": { "en": "12 each side", "hi": "12-12 हर साइड" }
+  },
+  {
+    "id": "ex_cricket_calf_raise",
+    "name": { "en": "Single-Step Calf Raises", "hi": "काफ़ रेज़ेज़" },
+    "description": {
+      "en": "Rise slowly onto the balls of your feet for fielding agility, hold 1 second, and lower down.",
+      "hi": "पंजों पर धीरे-धीरे ऊपर उठो, 1 सेकंड रुको और फिर आराम से एड़ी नीचे लाओ।"
+    },
+    "equipmentIds": ["wall"],
+    "category": "normal",
+    "sportTags": ["cricket", "badminton", "athletics"],
+    "repsOrDuration": { "en": "15 reps", "hi": "15 बार" }
+  },
+  {
+    "id": "ex_athletics_pogo_bounce",
+    "name": { "en": "Soft Ankle Bounces", "hi": "हल्के एंकल बाउंस" },
+    "description": {
+      "en": "Small, springy hops on the spot keeping knees soft—great warmup for running springs.",
+      "hi": "घुटने नरम रखकर अपनी जगह छोटे-छोटे स्प्रिंग जैसे उछलो। दौड़ने के लिए बढ़िया।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "normal",
+    "sportTags": ["athletics"],
+    "repsOrDuration": { "en": "30 sec", "hi": "30 सेकंड" }
+  },
+  {
+    "id": "ex_athletics_reverse_lunge",
+    "name": { "en": "Dumbbell Reverse Lunges", "hi": "डंबल रिवर्स लंज" },
+    "description": {
+      "en": "Hold light dumbbells at your sides and step one foot softly backward, keeping torso tall.",
+      "hi": "डंबल साइड में पकड़ो और एक पैर आराम से पीछे रखो। शरीर सीधा रखो।"
+    },
+    "equipmentIds": ["dumbbells"],
+    "category": "normal",
+    "sportTags": ["athletics", "army"],
+    "repsOrDuration": { "en": "8 each leg", "hi": "8-8 हर पैर" }
+  },
+  {
+    "id": "ex_wrestler_plate_halo",
+    "name": { "en": "Plate Around-the-Head Halos", "hi": "प्लेट हेलो (अखाड़ा ड्रिल)" },
+    "description": {
+      "en": "Circle a weight plate slowly around your head to build sturdy shoulders and neck control.",
+      "hi": "वेट प्लेट को सिर के चारों तरफ़ धीरे-धीरे घुमाओ — कंधे और गर्दन की मज़बूती के लिए देसी ड्रिल।"
+    },
+    "equipmentIds": ["weight_plate"],
+    "category": "normal",
+    "sportTags": ["wrestler", "army", "cricket"],
+    "repsOrDuration": { "en": "8 each direction", "hi": "8-8 हर तरफ़" }
+  },
+  {
+    "id": "ex_wrestler_plate_squeeze_squat",
+    "name": { "en": "Plate Hug Goblet Squats", "hi": "प्लेट हग स्क्वैट" },
+    "description": {
+      "en": "Hug a weight plate tight against your chest while squatting steady—classic akhada grit.",
+      "hi": "वेट प्लेट को सीने से लगाकर आराम से स्क्वैट करो। बढ़िया कोर और लेग ग्रिप बनती है।"
+    },
+    "equipmentIds": ["weight_plate"],
+    "category": "normal",
+    "sportTags": ["wrestler", "army"],
+    "repsOrDuration": { "en": "10 reps", "hi": "10 बार" }
+  },
+  {
+    "id": "ex_wrestler_plate_gadda_swing",
+    "name": { "en": "Two-Hand Plate Ground-to-Chest", "hi": "प्लेट ग्राउंड-टू-चेस्ट" },
+    "description": {
+      "en": "Hinge at the hips with a flat back, grab the plate firmly, and bring it smoothly to chest level.",
+      "hi": "कमर सीधी रखकर झुकते हुए प्लेट पकड़ो और ताकत के साथ सीने तक उठाओ। फिर आराम से नीचे।"
+    },
+    "equipmentIds": ["weight_plate"],
+    "category": "normal",
+    "sportTags": ["wrestler", "athletics"],
+    "repsOrDuration": { "en": "10 reps", "hi": "10 बार" }
+  },
+  {
+    "id": "ex_wrestler_band_pullapart",
+    "name": { "en": "Band Chest-Level Pull-Aparts", "hi": "बैंड पुल-अपार्ट" },
+    "description": {
+      "en": "Hold a resistance band straight ahead and pull it apart toward your chest, squeezing shoulder blades.",
+      "hi": "रेज़िस्टेंस बैंड आगे पकड़कर सीने के पास चौड़ा खींचो और कंधे पीछे की ओर मिलाओ।"
+    },
+    "equipmentIds": ["resistance_band"],
+    "category": "normal",
+    "sportTags": ["wrestler", "badminton", "cricket"],
+    "repsOrDuration": { "en": "15 reps", "hi": "15 बार" }
+  },
+  {
+    "id": "ex_wrestler_band_goodmorning",
+    "name": { "en": "Band Akhada Hip Hinges", "hi": "बैंड हिप हिंज (देसी ड्रिल)" },
+    "description": {
+      "en": "Step on the band, loop it comfortably behind shoulders, push hips back, and stand tall.",
+      "hi": "बैंड पर पैर रखकर कंधों पर लो, कूल्हे पीछे धकेलो और कमर सीधी रखते हुए सीधे खड़े हो जाओ।"
+    },
+    "equipmentIds": ["resistance_band"],
+    "category": "normal",
+    "sportTags": ["wrestler", "army", "athletics"],
+    "repsOrDuration": { "en": "12 reps", "hi": "12 बार" }
+  },
+  {
+    "id": "ex_lb_neck_rolls",
+    "name": { "en": "Slow Neck Half-Circles", "hi": "गर्दन का हल्का स्ट्रेच" },
+    "description": {
+      "en": "Drop chin softly to chest and glide side to side like melting away laptop tension.",
+      "hi": "ठुड्डी हल्की नीचे लाकर गर्दन को धीरे-धीरे दाएँ-बाएँ घुमाओ — लैपटॉप वाली जकड़न उतारने के लिए।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "low_battery",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "45 sec", "hi": "45 सेकंड" }
+  },
+  {
+    "id": "ex_lb_shoulder_shrugs",
+    "name": { "en": "Easy Shoulder Rolls", "hi": "कंधों के गोल चक्कर" },
+    "description": {
+      "en": "Lift shoulders gently toward ears, roll them back, and drop them heavy with a sigh.",
+      "hi": "कंधे कानों के पास ले जाकर पीछे घुमाओ और आराम से ढीला छोड़ दो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "low_battery",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "10 slow rolls", "hi": "10 धीमे चक्कर" }
+  },
+  {
+    "id": "ex_lb_wall_chest_open",
+    "name": { "en": "Wall Chest Opener", "hi": "दीवार पर चेस्ट ओपनर" },
+    "description": {
+      "en": "Place one palm gently on a wall and turn your body slightly away for a sweet chest stretch.",
+      "hi": "एक हथेली दीवार पर रखो और शरीर हल्का दूसरी तरफ़ घुमाओ — सीने और कंधे में आराम मिलेगा।"
+    },
+    "equipmentIds": ["wall"],
+    "category": "low_battery",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "25 sec each side", "hi": "25-25 सेकंड हर साइड" }
+  },
+  {
+    "id": "ex_lb_chair_spinal_twist",
+    "name": { "en": "Seated Gentle Twist", "hi": "कुर्सी पर हल्का ट्विस्ट" },
+    "description": {
+      "en": "Sit tall, hold the side of your chair, and look softly over one shoulder. Zero forcing.",
+      "hi": "सीधे बैठो, कुर्सी पकड़कर आराम से एक तरफ़ मुड़ो। ज़्यादा जोर मत लगाना।"
+    },
+    "equipmentIds": ["chair"],
+    "category": "low_battery",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "20 sec each side", "hi": "20-20 सेकंड हर साइड" }
+  },
+  {
+    "id": "ex_lb_cat_cow",
+    "name": { "en": "Slow Cat-Cow Stretch", "hi": "कैट-काउ स्ट्रेच" },
+    "description": {
+      "en": "On hands and knees, arch your back slowly up and dip softly down matching your breath.",
+      "hi": "हाथ और घुटनों के बल साँस के साथ पीठ को धीरे-धीरे ऊपर और नीचे करो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "low_battery",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "6 slow breaths", "hi": "6 धीमी साँसें" }
+  },
+  {
+    "id": "ex_lb_hamstring_reach",
+    "name": { "en": "Standing Relaxed Forward Hang", "hi": "हल्का फॉरवर्ड स्ट्रेच" },
+    "description": {
+      "en": "Bend knees softly and let your arms dangle down toward shins for easy lower-back relief.",
+      "hi": "घुटने हल्के मोड़कर हाथों को आराम से नीचे लटकने दो — कमर को तुरंत राहत मिलेगी।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "low_battery",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "30 sec", "hi": "30 सेकंड" }
+  },
+  {
+    "id": "ex_lb_ankle_circles",
+    "name": { "en": "Wrist & Ankle Circles", "hi": "कलाई और टखने घुमाना" },
+    "description": {
+      "en": "Circle wrists and ankles smoothly in both directions—tiny movement that wakes up stiff joints.",
+      "hi": "कलाई और पैर के टखनों को आराम से गोल घुमाओ — हल्की हलचल से जकड़न खुलती है।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "low_battery",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "30 sec", "hi": "30 सेकंड" }
+  },
+  {
+    "id": "ex_cd_balasana",
+    "name": { "en": "Child's Pose (Balasana)", "hi": "बालासन" },
+    "description": {
+      "en": "Sit hips back toward heels, reach arms forward gently, and rest forehead near the floor.",
+      "hi": "एड़ियों पर आराम से बैठो, हाथ आगे फैलाओ और माथा फ़र्श के पास टिकाकर साँस लो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "cooldown",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "45 sec", "hi": "45 सेकंड" }
+  },
+  {
+    "id": "ex_cd_bhujangasana",
+    "name": { "en": "Gentle Cobra (Bhujangasana)", "hi": "हल्का भुजंगासन" },
+    "description": {
+      "en": "Lie on your belly and lift chest slightly with relaxed shoulders. Breathe easy into your front.",
+      "hi": "पेट के बल लेटकर कंधे ढीले रखो और सीना थोड़ा ऊपर उठाओ। आराम से साँस लो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "cooldown",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "30 sec", "hi": "30 सेकंड" }
+  },
+  {
+    "id": "ex_cd_butterfly",
+    "name": { "en": "Butterfly Pose (Baddha Konasana)", "hi": "तितली आसन" },
+    "description": {
+      "en": "Bring soles of your feet together while seated and let knees relax downward gently.",
+      "hi": "बैठकर दोनों तलवे मिला लो और घुटनों को आराम से नीचे ढीला छोड़ दो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "cooldown",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "45 sec", "hi": "45 सेकंड" }
+  },
+  {
+    "id": "ex_cd_supine_twist",
+    "name": { "en": "Lying Knee-Drop Twist", "hi": "लेटकर कमर स्ट्रेच" },
+    "description": {
+      "en": "Lie flat, drop both bent knees softly to one side, and keep shoulders relaxed on the floor.",
+      "hi": "पीठ के बल लेटो, मुड़े घुटने आराम से एक तरफ़ झुकाओ और कंधे ज़मीन पर टिकाए रखो।"
+    },
+    "equipmentIds": ["floor_only"],
+    "category": "cooldown",
+    "sportTags": ["general"],
+    "repsOrDuration": { "en": "30 sec each side", "hi": "30-30 सेकंड हर साइड" }
+  }
+]

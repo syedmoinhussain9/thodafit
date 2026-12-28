@@ -70,4 +70,9 @@
 - **Decision:** Keep `--webpack` on both `dev` and `build` scripts (`next dev --webpack`, `next build --webpack`), declare `additionalPrecacheEntries` inside `withSerwistInit` in `next.config.ts` (keyed by `VERCEL_GIT_COMMIT_SHA ?? "phase-0"`), set `types: ["@serwist/next/typings"]` with `webworker` lib in `tsconfig.json`, and gitignore generated `public/sw.js*`.
 - **Consequences:** Zero TypeScript errors, clean webpack production build producing a 42 KB `public/sw.js` precaching all routes, icons, manifest, and self-hosted `.woff2` fonts.
 
+## ADR-015: Phase 1 Core Dependencies & Isolated `src/lib/id.ts` Adapter
+- **Context:** Phase 1 installed `dexie@4.4.7`, `dexie-react-hooks@4.4.0` (peer `react: >=16`, React 19 compatible), `vitest@5.1.2`, and `fake-indexeddb@6.2.9`. Keeping UUID creation separate from `src/lib/date.ts` makes the pure/platform boundary cleaner for future Expo swapping (`expo-crypto`).
+- **Decision:** Place UUID generation in `src/lib/id.ts` (`crypto.randomUUID()` with safe fallback), run Vitest via `vitest.config.ts` with `@/` alias, and enforce inline TypeScript type narrowing inside `src/lib/backup.ts` (zero `any` or unchecked casts). Note: Vitest v5 prints a harmless notice about ESM syntax in `vitest.config.ts` under CJS package type; kept as `.ts` for simplicity.
+- **Consequences:** All 9 test files (33 tests) pass in ~550 ms, `src/core` remains 100% pure and verified by `corePurity.test.ts`, and production build stays clean.
+
 ---

@@ -12,15 +12,17 @@
 - [ ] Add async Dexie hydration skeleton + `ErrorFallback.tsx` (wired in Phase 1/2 once `ThodaFitDB` exists) and `AvatarIcon.tsx` (5 local SVGs, wired in Phase 3/4).
 
 ### Phase 1: Runnable Core (`/src/core` + `Dexie.js`)
-- [ ] Define all strict interfaces and discriminated unions in `/src/core/types/models.ts` (prefixed IDs: `ex_`, `food_`, `msg_`, `sport_`, `FoodEntry.snapshot` + `entryId`, `BackupV1`).
-- [ ] Author bilingual UI dictionaries in `/src/core/i18n/en.ts` and `/src/core/i18n/hi.ts` (casual conversational Devanagari Hindi).
-- [ ] Author production Layer 1 bilingual JSON catalogs meeting locked minimums:
-  - [ ] `exercises.json` (≥ 30 items: all 6 equipment types, all 5 themes/general, ≥ 4 wrestler plate/band drills, ≥ 6 `low_battery` stretches, ≥ 4 `cooldown` yoga poses).
-  - [ ] `desi_foods.json` (≥ 40 items: everyday Indian home foods, ≥ 6 sweets, ≥ 2 supplements, `isSwapSource` tags).
-  - [ ] `messages.json` (≥ 35 items: all triggers + `sport_fact` items for all 5 themes).
-  - [ ] `sports_guide.json` (4 starter sports: `tennis`, `badminton`, `cricket`, `boxing`).
-- [ ] Implement pure engines (zero browser/React/`Dexie`/`crypto.randomUUID()` calls): `bmiBmr.ts` (`cm`/`ft-in`, `age` 13–100, maintenance brackets, `1.0`/`1.2 g/kg` protein, sleep/walk clamps), `chartGenerator.ts` (FNV-1a/mulberry32 deterministic `YYYY-MM-DD` seed, 70-30 rule, `floor_only` fallback, 1 rotated wrestler drill), `naturalSwap.ts` (strict veg excluding eggs, proportional `qty × protein`), `shadowBoxing.ts` (pure cue sequence & elapsed selector), `catalogMerger.ts` (non-destructive soft-hide + `selectChillMessage` precedence).
-- [ ] Implement `/src/lib/date.ts` (local `YYYY-MM-DD`, `diffCalendarDays`, UUID helper), `/src/lib/themeCache.ts`, `/src/lib/db.ts` (`ThodaFitDB` v1 stores/indexes), and `/src/lib/backup.ts` (≤ 5 MB guard, strict runtime validation, atomic Dexie `"rw"` replace-on-import).
+- [x] Configure Vitest (`vitest.config.ts`) and `fake-indexeddb` with `npm run test` / `npm run test:watch`.
+- [x] Define all strict interfaces and discriminated unions in `/src/core/types/models.ts` (prefixed IDs: `ex_`, `food_`, `msg_`, `sport_`, `FoodEntry.snapshot` + `entryId`, `BackupV1`).
+- [x] Author bilingual UI dictionaries in `/src/core/i18n/en.ts` and `/src/core/i18n/hi.ts` (casual conversational Devanagari Hindi).
+- [x] Author production Layer 1 bilingual JSON catalogs meeting locked minimums:
+  - [x] `exercises.json` (34 items: all 6 equipment types, all 5 themes/general, 5 wrestler plate/band drills, 7 `low_battery` stretches, 4 `cooldown` yoga poses).
+  - [x] `desi_foods.json` (45 items: everyday Indian home foods, 7 sweets, 3 supplements, `isSwapSource` tags).
+  - [x] `messages.json` (40 items: all 10 triggers + 10 `sport_fact` items covering all 5 themes).
+  - [x] `sports_guide.json` (4 starter sports: `tennis`, `badminton`, `cricket`, `boxing`).
+- [x] Implement pure engines (zero browser/React/`Dexie`/`crypto.randomUUID()`/`Date.now()` calls): `bmiBmr.ts` (`cm`/`ft-in`, `age` 13–100, maintenance brackets, `1.0`/`1.2 g/kg` protein, sleep/walk clamps), `chartGenerator.ts` (FNV-1a/mulberry32 deterministic `YYYY-MM-DD` seed, 70-30 rule, `floor_only` fallback, 1 rotated wrestler drill), `naturalSwap.ts` (strict veg excluding eggs, proportional `qty × protein`), `shadowBoxing.ts` (pure cue sequence & elapsed selector), `catalogMerger.ts` (non-destructive soft-hide + `FoodEntry.snapshot` fallback + `selectChillMessage` precedence).
+- [x] Implement `/src/lib/date.ts` (local `YYYY-MM-DD`, DST-safe `diffCalendarDays`), `/src/lib/id.ts` (UUID adapter), `/src/lib/db.ts` (`ThodaFitDB` v1 stores/indexes + typed CRUD + `return_gap` query), and `/src/lib/backup.ts` (≤ 5 MB guard, strict zero-`any` runtime validation, atomic Dexie `"rw"` replace-on-import).
+- [x] Write and pass Vitest unit & integration test suites (`tests/unit/*`, `tests/integration/*` — 9 files, 33 tests passing).
 
 ### Phase 2: Honest Onboarding Flow (`/onboarding`)
 - [ ] Build 4-step onboarding wizard (BMI/BMR with `cm`/`ft-in` toggle, `kg`, `age` 13–100, honest disclaimer → Veg/Non-Veg & `weeklyDays` brackets → Equipment picker → 5-theme live preview).

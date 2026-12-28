@@ -1,0 +1,190 @@
+[
+  {
+    "id": "sport_tennis",
+    "sportId": "tennis",
+    "title": { "en": "Tennis Basics", "hi": "टेनिस के बेसिक्स" },
+    "scoring": {
+      "en": "Points go Love (0), 15, 30, 40, then Game. At 40–40 it's Deuce — win 2 straight points to take the game. Usually 6 games win a Set.",
+      "hi": "पॉइंट्स चलते हैं: लव (0), 15, 30, 40, फिर गेम। 40–40 पर ड्यूस होता है — गेम जीतने के लिए लगातार 2 पॉइंट चाहिए। ज़्यादातर 6 गेम से एक सेट बनता है।"
+    },
+    "coreRules": [
+      {
+        "en": "Serve diagonally into the opposite service box. You get two tries (fault, then double fault).",
+        "hi": "सर्व हमेशा तिरछे सामने वाले बॉक्स में करनी होती है। दो मौके मिलते हैं — दोनों चूकने पर डबल फॉल्ट।"
+      },
+      {
+        "en": "The ball may bounce once on your side before you hit it (or hit it in the air as a volley).",
+        "hi": "गेंद तुम्हारी तरफ़ सिर्फ़ एक बार टप्पा खा सकती है — या बिना टप्पा खाए हवा में भी मार सकते हो (वॉली)।"
+      },
+      {
+        "en": "Balls landing right on the painted boundary line count as IN.",
+        "hi": "अगर गेंद सीधे बाउंड्री लाइन पर गिरे, तो वो IN मानी जाती है।"
+      }
+    ],
+    "lingo": [
+      {
+        "term": { "en": "Deuce", "hi": "ड्यूस (Deuce)" },
+        "meaning": { "en": "Tied at 40–40; need two points in a row.", "hi": "40–40 की बराबरी; जीतने के लिए लगातार दो पॉइंट।" }
+      },
+      {
+        "term": { "en": "Ace", "hi": "एस (Ace)" },
+        "meaning": { "en": "A clean serve your opponent never touches.", "hi": "ऐसी सर्व जिसे सामने वाला छू भी न पाए।" }
+      },
+      {
+        "term": { "en": "Unforced Error", "hi": "अनफ़ोर्स्ड एरर" },
+        "meaning": { "en": "Missing an easy shot under no real pressure.", "hi": "बिना किसी दबाव के आसान शॉट नेट में या बाहर मार देना।" }
+      }
+    ],
+    "etiquette": [
+      {
+        "en": "Call lines honestly and wait for the rally to end before walking behind another court.",
+        "hi": "लाइन कॉल ईमानदारी से दो और जब तक पॉइंट खत्म न हो, दूसरे कोर्ट के पीछे से मत गुज़रो।"
+      },
+      {
+        "en": "Hand balls back gently toward your partner's bounce zone — don't smack them away.",
+        "hi": "गेंद सामने वाले को आराम से वापस रोल या टॉस करो, ज़ोर से मत मारो।"
+      }
+    ]
+  },
+  {
+    "id": "sport_badminton",
+    "sportId": "badminton",
+    "title": { "en": "Badminton Basics", "hi": "बैडमिंटन के बेसिक्स" },
+    "scoring": {
+      "en": "Rally scoring up to 21 points (every rally wins a point). Best of 3 games. At 20–20 win by 2 clear points (capped at 30).",
+      "hi": "21 पॉइंट का गेम होता है — हर रैली पर पॉइंट मिलता है। बेस्ट ऑफ़ 3 गेम। 20–20 पर 2 पॉइंट की लीड चाहिए (आख़िरी कैप 30)।"
+    },
+    "coreRules": [
+      {
+        "en": "Serve underhand diagonally across the court; hit below your waist/lower ribs.",
+        "hi": "सर्व हमेशा तिरछी और कमर से नीचे से करनी होती है।"
+      },
+      {
+        "en": "Only one clean hit per side — carrying or touching the net with your racket loses the rally.",
+        "hi": "एक तरफ़ से सिर्फ़ एक शॉट। रैकेट नेट से छूना या शटल रोककर फेंकना फाउल है।"
+      },
+      {
+        "en": "Remember: doubles court is wider on rallies but slightly shorter on the serve.",
+        "hi": "याद रखो: डबल्स में रैली के दौरान कोर्ट चौड़ा होता है, लेकिन सर्व के वक्त पीछे की लाइन थोड़ी छोटी होती है।"
+      }
+    ],
+    "lingo": [
+      {
+        "term": { "en": "Drop Shot", "hi": "ड्रॉप शॉट" },
+        "meaning": { "en": "A soft shot that barely clears the net and falls close.", "hi": "एकदम हल्का शॉट जो नेट के पास ही गिर जाए।" }
+      },
+      {
+        "term": { "en": "Clear / Toss", "hi": "क्लियर / टॉस" },
+        "meaning": { "en": "High deep shot to push your opponent back.", "hi": "ऊँचा और लंबा शॉट जो सामने वाले को पीछे धकेल दे।" }
+      },
+      {
+        "term": { "en": "Smash", "hi": "स्मैश" },
+        "meaning": { "en": "Steep downward attack hit with speed.", "hi": "ऊपर से तेज़ नीचे मारने वाला अटैकिंग शॉट।" }
+      }
+    ],
+    "etiquette": [
+      {
+        "en": "Raise a hand briefly if your shuttle clips the net tape and tumbles over for a lucky point.",
+        "hi": "अगर शटल नेट छूकर किस्मत से दूसरी तरफ़ गिर जाए, तो बस हल्का हाथ उठाकर सॉरी बोल दो।"
+      },
+      {
+        "en": "Rotate fairly in local club/colony games and pick up shuttles with your racket cleanly.",
+        "hi": "गली या क्लब गेम में सबको बारी दो और शटल आराम से रैकेट या हाथ से उठाओ।"
+      }
+    ]
+  },
+  {
+    "id": "sport_cricket",
+    "sportId": "cricket",
+    "title": { "en": "Cricket Basics", "hi": "क्रिकेट के बेसिक्स" },
+    "scoring": {
+      "en": "Run between wickets = 1 run. Ball rolling past boundary = 4 runs. Clearing boundary on the full = 6 runs. 6 legal balls = 1 Over.",
+      "hi": "दोनों विकेट के बीच भागो तो 1 रन। टप्पा खाकर बाउंड्री पार = 4 रन। हवा में सीधे पार = 6 रन। 6 सही गेंदों का 1 ओवर।"
+    },
+    "coreRules": [
+      {
+        "en": "Common ways out: Bowled (stumps hit), Caught (no bounce), LBW (pad blocks stumps), Run Out (outside crease).",
+        "hi": "आउट के आसान तरीके: बोल्ड, कैच, LBW (बैट के बिना पैर से स्टंप रोकना), और रन आउट।"
+      },
+      {
+        "en": "No-ball (front foot over line or waist-high full toss) and Wide ball give 1 extra run and must be re-bowled.",
+        "hi": "नो-बॉल और वाइड पर 1 एक्स्ट्रा रन मिलता है और गेंद दोबारा डालनी पड़ती है।"
+      },
+      {
+        "en": "Bowlers keep their bowling arm straight when releasing — throwing/chucking is illegal.",
+        "hi": "बॉलिंग करते वक्त हाथ सीधा रहना चाहिए — कोहनी मोड़कर थ्रो करना मना है।"
+      }
+    ],
+    "lingo": [
+      {
+        "term": { "en": "Yorker", "hi": "यॉर्कर" },
+        "meaning": { "en": "Full ball aimed right at the batter's toes/base of stumps.", "hi": "बिल्कुल पैरों के पास या स्टंप की जड़ में डाली गई गेंद।" }
+      },
+      {
+        "term": { "en": "Powerplay", "hi": "पावरप्ले" },
+        "meaning": { "en": "Early overs limiting how many fielders can stand near the boundary.", "hi": "शुरुआती ओवर जब ज़्यादा फ़ील्डर बाउंड्री के बाहर नहीं जा सकते।" }
+      },
+      {
+        "term": { "en": "Maiden Over", "hi": "मेडन ओवर" },
+        "meaning": { "en": "An over where the batter scores zero runs off the bat.", "hi": "पूरा ओवर जिसमें एक भी रन न जाए।" }
+      }
+    ],
+    "etiquette": [
+      {
+        "en": "Respect the umpire's call (even in gully cricket!) and cheer good bowling too.",
+        "hi": "अंपायर का फ़ैसला मानो (गली क्रिकेट में भी!) और अच्छी बॉलिंग पर ताली बजाना मत भूलो।"
+      },
+      {
+        "en": "Back up fielders cleanly and toss the ball underhand when standing close.",
+        "hi": "फ़ील्डिंग में एक-दूसरे का बैकअप दो और पास खड़े साथी को आराम से अंडरआर्म बॉल दो।"
+      }
+    ]
+  },
+  {
+    "id": "sport_boxing",
+    "sportId": "boxing",
+    "title": { "en": "Boxing Basics", "hi": "बॉक्सिंग के बेसिक्स" },
+    "scoring": {
+      "en": "Matches run in 2–3 minute rounds. Judges use the 10-Point Must system: round winner gets 10, opponent usually gets 9 (less if knocked down).",
+      "hi": "2–3 मिनट के राउंड होते हैं। जज 10-पॉइंट सिस्टम से स्कोर देते हैं: राउंड जीतने वाले को 10, दूसरे को ज़्यादातर 9।"
+    },
+    "coreRules": [
+      {
+        "en": "Only land clean punches with the padded front knuckle zone above the belt line — no low blows or rabbit punches.",
+        "hi": "सिर्फ़ बेल्ट से ऊपर सामने के ग्लव वाले हिस्से से पंच मारना वैध है। नीचे या सिर के पीछे मारना मना है।"
+      },
+      {
+        "en": "Guard up, chin tucked! Keep your non-punching hand glued near your cheek to protect yourself.",
+        "hi": "गार्ड ऊपर रखो और ठुड्डी नीचे! जो हाथ पंच नहीं मार रहा, उसे हमेशा गाल के पास रखो।"
+      },
+      {
+        "en": "Stop instantly when the referee says 'Break' or the bell rings.",
+        "hi": "रेफ़री 'ब्रेक' बोले या घंटी बजे तो तुरंत रुक जाओ।"
+      }
+    ],
+    "lingo": [
+      {
+        "term": { "en": "1–2 (Jab–Cross)", "hi": "1–2 (जैब–क्रॉस)" },
+        "meaning": { "en": "Lead-hand quick jab followed by a straight rear-hand power cross.", "hi": "आगे वाले हाथ से तेज़ जैब, तुरंत पीछे वाले हाथ से सीधा क्रॉस।" }
+      },
+      {
+        "term": { "en": "Slip / Duck", "hi": "स्लिप / डक" },
+        "meaning": { "en": "Small head/knee movement to dodge straight punches or hooks.", "hi": "सामने के पंच या हुक से बचने के लिए सिर और घुटने हल्का झुकाना।" }
+      },
+      {
+        "term": { "en": "Southpaw", "hi": "साउथपॉ" },
+        "meaning": { "en": "A left-handed boxer standing right foot forward.", "hi": "बाएँ हाथ का बॉक्सर जो दायाँ पैर आगे रखकर खड़ा होता है।" }
+      }
+    ],
+    "etiquette": [
+      {
+        "en": "Touch gloves warmly before Round 1 and after the final bell.",
+        "hi": "पहले राउंड से पहले और आख़िरी घंटी के बाद प्यार से ग्लव टच करो।"
+      },
+      {
+        "en": "In casual sparring, match your partner's power — ego has no place in learning.",
+        "hi": "स्पैरिंग में सामने वाले के हिसाब से हल्का हाथ चलाओ — सीखते वक्त ईगो बाहर रखो।"
+      }
+    ]
+  }
+]

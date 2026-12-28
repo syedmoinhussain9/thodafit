@@ -1,0 +1,332 @@
+[
+  {
+    "id": "msg_sick_1",
+    "trigger": "sick_mode",
+    "text": {
+      "en": "You're sick. Close this app, drink warm water, take your meds, and sleep.",
+      "hi": "तबीयत ठीक नहीं है। ऐप बंद करो, गुनगुना पानी पियो, दवा लो और आराम से सो जाओ।"
+    }
+  },
+  {
+    "id": "msg_sick_2",
+    "trigger": "sick_mode",
+    "text": {
+      "en": "Rest is real training today. No checklists, no pressure — get well first.",
+      "hi": "आज आराम करना ही असली काम है। कोई कसरत नहीं, पहले ठीक हो जाओ।"
+    }
+  },
+  {
+    "id": "msg_sick_3",
+    "trigger": "sick_mode",
+    "text": {
+      "en": "Khichdi and sleep beat every workout plan when you're down with a bug.",
+      "hi": "जब शरीर थका हो, तो खिचड़ी और नींद किसी भी वर्कआउट से सौ गुना बेहतर हैं।"
+    }
+  },
+  {
+    "id": "msg_return_1",
+    "trigger": "return_gap",
+    "text": {
+      "en": "Good to see you back. No lost streaks here — life happens, let's do 0.1% today.",
+      "hi": "वापस देखकर अच्छा लगा! कोई स्ट्रीक नहीं टूटी — ज़िंदगी चलती रहती है, चलो आज बस 0.1%।"
+    }
+  },
+  {
+    "id": "msg_return_2",
+    "trigger": "return_gap",
+    "text": {
+      "en": "Missed a few days? Zero guilt. We just pick up from today like nothing broke.",
+      "hi": "कुछ दिन छूट गए? कोई बात नहीं भाई। आज से आराम से दोबारा शुरू करते हैं।"
+    }
+  },
+  {
+    "id": "msg_return_3",
+    "trigger": "return_gap",
+    "text": {
+      "en": "Welcome back to your notebook. Even a tiny stretch counts as a fresh start.",
+      "hi": "अपने रजिस्टर में वापस स्वागत है। आज हल्का-सा स्ट्रेच भी बहुत बढ़िया शुरुआत है।"
+    }
+  },
+  {
+    "id": "msg_sweets_1",
+    "trigger": "sweets",
+    "text": {
+      "en": "Nice! Enjoy that sweet in peace — happy food is part of a sane life.",
+      "hi": "बढ़िया! कभी-कभी मीठा खाना बनता है, आराम से एन्जॉय करो।"
+    }
+  },
+  {
+    "id": "msg_sweets_2",
+    "trigger": "sweets",
+    "text": {
+      "en": "Life is too short to feel guilty over a gulab jamun or gujiya. Yum!",
+      "hi": "एक गुजिया या गुलाब जामुन के पीछे टेंशन लेना बेकार है। मज़े से खाओ!"
+    }
+  },
+  {
+    "id": "msg_sweets_3",
+    "trigger": "sweets",
+    "text": {
+      "en": "Sweet logged, mood lifted. Tomorrow's roti and dal are still waiting calmly.",
+      "hi": "मीठा लॉग हो गया, मूड सेट हो गया! कल की रोटी-दाल वहीं आराम से इंतज़ार कर रही है।"
+    }
+  },
+  {
+    "id": "msg_sweets_4",
+    "trigger": "sweets",
+    "text": {
+      "en": "Celebration or just craving — either way, zero guilt allowed here.",
+      "hi": "खुशी हो या बस मीठा खाने का मन — यहाँ गिल्ट की कोई एंट्री नहीं है।"
+    }
+  },
+  {
+    "id": "msg_swap_1",
+    "trigger": "natural_swap",
+    "text": {
+      "en": "Supplements are totally optional convenience. Check the regular home-food swap below!",
+      "hi": "सप्लीमेंट बस एक सुविधा है, ज़रूरी नहीं। नीचे घर के नॉर्मल खाने वाला ऑप्शन देख लो।"
+    }
+  },
+  {
+    "id": "msg_swap_2",
+    "trigger": "natural_swap",
+    "text": {
+      "en": "No pressure to buy tubs — simple kitchen protein gets the job done nicely.",
+      "hi": "महंगे डिब्बे लेना ज़रूरी नहीं है। किचन के सिंपल खाने से भी बढ़िया प्रोटीन मिल जाता है।"
+    }
+  },
+  {
+    "id": "msg_swap_3",
+    "trigger": "natural_swap",
+    "text": {
+      "en": "Logged your shake! Here's what the same protein looks like on a regular thali.",
+      "hi": "शेक लॉग हो गया! देखो उतना ही प्रोटीन अपनी नॉर्मल थाली में कैसा दिखता है।"
+    }
+  },
+  {
+    "id": "msg_lb_1",
+    "trigger": "low_battery",
+    "text": {
+      "en": "Low battery day? Smart call. Five minutes of gentle stretching beats zero.",
+      "hi": "आज बैटरी लो है? बढ़िया किया। 5 मिनट हल्का स्ट्रेच कर लो, यही बहुत है।"
+    }
+  },
+  {
+    "id": "msg_lb_2",
+    "trigger": "low_battery",
+    "text": {
+      "en": "Work drained you? Keep it soft today — loosen the neck and shoulders and call it a win.",
+      "hi": "ऑफ़िस ने थका दिया? आज हल्का रखो — गर्दन-कंधे खोल लो, आज की जीत पक्की।"
+    }
+  },
+  {
+    "id": "msg_lb_3",
+    "trigger": "low_battery",
+    "text": {
+      "en": "No heroics needed today. Just oil the joints and save energy for tomorrow.",
+      "hi": "आज हीरो बनने की ज़रूरत नहीं। बस जोड़ों को थोड़ा आराम दे दो और चिल करो।"
+    }
+  },
+  {
+    "id": "msg_done_1",
+    "trigger": "workout_complete",
+    "text": {
+      "en": "Done for today! 0.1% better locked in. Take two slow stretches below.",
+      "hi": "आज का काम पूरा! 0.1% बेहतर पक्का। अब नीचे दो आरामदायक स्ट्रेच कर लो।"
+    }
+  },
+  {
+    "id": "msg_done_2",
+    "trigger": "workout_complete",
+    "text": {
+      "en": "Solid work — short, honest, and done. Now drink some water and breathe easy.",
+      "hi": "शाबाश! छोटा, सच्चा और पूरा। अब थोड़ा पानी पियो और आराम से बैठो।"
+    }
+  },
+  {
+    "id": "msg_done_3",
+    "trigger": "workout_complete",
+    "text": {
+      "en": "You showed up without drama. That's literally the whole secret.",
+      "hi": "बिना किसी दिखावे के आज कर दिखाया — बस यही असली राज़ है।"
+    }
+  },
+  {
+    "id": "msg_sleep_1",
+    "trigger": "long_sleep",
+    "text": {
+      "en": "8+ hours of sleep? That's peak athlete recovery right there. Well done.",
+      "hi": "8 घंटे से ऊपर नींद? असली एथलीट वाली रिकवरी है भाई! बहुत बढ़िया।"
+    }
+  },
+  {
+    "id": "msg_sleep_2",
+    "trigger": "long_sleep",
+    "text": {
+      "en": "Solid rest logged! A rested brain makes healthier food and mood feel effortless.",
+      "hi": "मस्त नींद लॉग हुई! जब दिमाग़ फ़्रेश हो तो पूरा दिन हल्का लगता है।"
+    }
+  },
+  {
+    "id": "msg_sleep_3",
+    "trigger": "long_sleep",
+    "text": {
+      "en": "Sleeping well is underrated superpower. Proud of that pillow time.",
+      "hi": "अच्छी नींद असली सुपरपावर है। आज तकिए के साथ बढ़िया साझेदारी रही!"
+    }
+  },
+  {
+    "id": "msg_walk_1",
+    "trigger": "walk_logged",
+    "text": {
+      "en": "Walk logged — no GPS stalking, just honest steps and fresh air.",
+      "hi": "वॉक लॉग हो गई — न कोई GPS पीछा, बस ताज़ी हवा और ईमानदार कदम।"
+    }
+  },
+  {
+    "id": "msg_walk_2",
+    "trigger": "walk_logged",
+    "text": {
+      "en": "Post-lunch or evening stroll? Either way, your digestion and mind say thanks.",
+      "hi": "खाना खाने के बाद टहले या शाम को? जो भी हो, दिमाग़ और शरीर दोनों खुश!"
+    }
+  },
+  {
+    "id": "msg_walk_3",
+    "trigger": "walk_logged",
+    "text": {
+      "en": "Baby steps, normal, or fast — moving a little always beats sitting all day.",
+      "hi": "आराम से चलो या तेज़ — दिनभर कुर्सी पर बैठे रहने से तो सौ गुना अच्छा है।"
+    }
+  },
+  {
+    "id": "msg_greet_1",
+    "trigger": "greeting",
+    "text": {
+      "en": "Fresh page today. No perfection required — just one small honest win.",
+      "hi": "आज नया पन्ना है। परफ़ेक्ट होने की ज़रूरत नहीं — बस एक छोटा-सा कदम काफ़ी है।"
+    }
+  },
+  {
+    "id": "msg_greet_2",
+    "trigger": "greeting",
+    "text": {
+      "en": "0.1% better today is enough. Drink a glass of water whenever you remember.",
+      "hi": "आज बस 0.1% बेहतर। जब याद आए एक गिलास पानी पी लेना।"
+    }
+  },
+  {
+    "id": "msg_greet_3",
+    "trigger": "greeting",
+    "text": {
+      "en": "Calm notebook, calm mind. Pick whatever feels doable after work.",
+      "hi": "शांत रजिस्टर, शांत दिमाग़। ऑफ़िस के बाद जितना हो पाए आराम से कर लो।"
+    }
+  },
+  {
+    "id": "msg_greet_4",
+    "trigger": "greeting",
+    "text": {
+      "en": "Home food, simple movement, decent sleep. That's the entire syllabus.",
+      "hi": "घर का खाना, हल्की कसरत और ठीक-ठाक नींद — बस इतना ही सिलेबस है।"
+    }
+  },
+  {
+    "id": "msg_greet_5",
+    "trigger": "greeting",
+    "text": {
+      "en": "Zero guilt, zero gym-bro noise. Just you showing up kindly.",
+      "hi": "न गिल्ट, न फालतू शो-ऑफ़। बस तुम और तुम्हारा रोज़ का थोड़ा-थोड़ा।"
+    }
+  },
+  {
+    "id": "msg_fact_default_1",
+    "trigger": "sport_fact",
+    "sportTheme": "default",
+    "text": {
+      "en": "Fun note: A relaxed 10-minute walk after meals noticeably helps settle blood sugar.",
+      "hi": "छोटी बात: खाने के बाद 10 मिनट आराम से वॉक करने से शरीर और पेट दोनों हल्के रहते हैं।"
+    }
+  },
+  {
+    "id": "msg_fact_default_2",
+    "trigger": "sport_fact",
+    "sportTheme": "default",
+    "text": {
+      "en": "Fun note: Showing up for 10 minutes 4 times a week beats quitting after one 2-hour session.",
+      "hi": "छोटी बात: एक दिन 2 घंटे करके छोड़ देने से अच्छा है हफ़्ते में 4 बार 10 मिनट कर लेना।"
+    }
+  },
+  {
+    "id": "msg_fact_army_1",
+    "trigger": "sport_fact",
+    "sportTheme": "army",
+    "text": {
+      "en": "Defense fact: Steady posture and calm breathing under fatigue beat raw speed in endurance tests.",
+      "hi": "डिफेंस फ़ैक्ट: थकान में सीधी कमर और शांत साँस, सिर्फ़ तेज़ भागने से ज़्यादा काम आती है।"
+    }
+  },
+  {
+    "id": "msg_fact_army_2",
+    "trigger": "sport_fact",
+    "sportTheme": "army",
+    "text": {
+      "en": "Defense fact: Traditional akhada drills build grip, trunk strength, and stamina with zero fancy machines.",
+      "hi": "डिफेंस फ़ैक्ट: बिना बड़ी मशीनों के भी देसी अखाड़ा ड्रिल से गज़ब की ग्रिप और स्टैमिना बनता है।"
+    }
+  },
+  {
+    "id": "msg_fact_badminton_1",
+    "trigger": "sport_fact",
+    "sportTheme": "badminton",
+    "text": {
+      "en": "Badminton fact: A tournament shuttlecock smash can fly faster than 450 km/h off the racket.",
+      "hi": "बैडमिंटन फ़ैक्ट: प्रो लेवल पर शटलकॉक स्मैश की रफ़्तार 450 km/h से भी ऊपर जा सकती है।"
+    }
+  },
+  {
+    "id": "msg_fact_badminton_2",
+    "trigger": "sport_fact",
+    "sportTheme": "badminton",
+    "text": {
+      "en": "Badminton fact: Good badminton starts in your split-step and feet, not just your wrist.",
+      "hi": "बैडमिंटन फ़ैक्ट: बढ़िया गेम सिर्फ़ कलाई से नहीं, बल्कि फुर्तीले फुटवर्क से शुरू होता है।"
+    }
+  },
+  {
+    "id": "msg_fact_cricket_1",
+    "trigger": "sport_fact",
+    "sportTheme": "cricket",
+    "text": {
+      "en": "Cricket fact: Turning your hips and core cleanly generates more power than muscling with arms alone.",
+      "hi": "क्रिकेट फ़ैक्ट: सिर्फ़ बाजू घुमाने से नहीं, कमर और कोर के सही रोटेशन से शॉट में असली जान आती है।"
+    }
+  },
+  {
+    "id": "msg_fact_cricket_2",
+    "trigger": "sport_fact",
+    "sportTheme": "cricket",
+    "text": {
+      "en": "Cricket fact: Strong calves and ankles make quick singles and sharp ground fielding way easier.",
+      "hi": "क्रिकेट फ़ैक्ट: मज़बूत काफ़ और एंकल से तेज़ सिंगल और फ़ील्डिंग दोनों आसान हो जाती हैं।"
+    }
+  },
+  {
+    "id": "msg_fact_athletics_1",
+    "trigger": "sport_fact",
+    "sportTheme": "athletics",
+    "text": {
+      "en": "Track fact: Easy-pace days build the engine — sprinters and marathoners alike recover on purpose.",
+      "hi": "ट्रैक फ़ैक्ट: हल्के दिन ही असली इंजन बनाते हैं — हर बड़ा खिलाड़ी जानबूझकर रिकवरी लेता है।"
+    }
+  },
+  {
+    "id": "msg_fact_athletics_2",
+    "trigger": "sport_fact",
+    "sportTheme": "athletics",
+    "text": {
+      "en": "Track fact: A quiet, light foot landing protects your knees far better than heavy stomping.",
+      "hi": "ट्रैक फ़ैक्ट: ज़ोर से पैर पटकने की बजाय हल्का लैंड करना घुटनों के लिए कहीं बेहतर है।"
+    }
+  }
+]

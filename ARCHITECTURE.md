@@ -75,29 +75,31 @@
 │   └── lib/                      # Web-only adapters (swapped for Expo/SQLite later)
 │       ├── db.ts                 # Dexie.js (ThodaFitDB v1) schema, transactions & typed helpers
 │       ├── backup.ts             # BackupV1 export, runtime validator (<= 5 MB), atomic import
-│       ├── audioAdapter.ts       # Web Speech API + Web Audio API bell synthesizer
-│       ├── date.ts               # Local YYYY-MM-DD formatter, day-diff calculator, UUID helper
+│       ├── audioAdapter.ts       # Web Speech API + Web Audio API bell synthesizer (Phase 3)
+│       ├── date.ts               # Local YYYY-MM-DD formatter & DST-safe day-diff calculator
+│       ├── id.ts                 # UUID generator adapter (crypto.randomUUID + fallback)
 │       └── themeCache.ts         # Non-authoritative localStorage mirror for pre-paint theme/lang only
 ├── tests/
-│   ├── unit/                     # Vitest tests for /src/core/engines & purity guard
+│   ├── unit/                     # Vitest tests for /src/core/engines, catalogs & purity guard
 │   │   ├── bmiBmr.test.ts
 │   │   ├── chartGenerator.test.ts
 │   │   ├── naturalSwap.test.ts
 │   │   ├── shadowBoxing.test.ts
 │   │   ├── catalogMerger.test.ts
+│   │   ├── catalogs.test.ts
 │   │   └── corePurity.test.ts
 │   ├── integration/              # Vitest + fake-indexeddb tests for db.ts & backup.ts
 │   │   ├── db.test.ts
 │   │   └── backup.test.ts
-│   └── e2e/                      # Playwright mobile viewport & Airplane Mode offline checks
+│   └── e2e/                      # Playwright mobile viewport & Airplane Mode offline checks (Hat 4)
 │       ├── onboarding-and-today.spec.ts
 │       ├── offline-reload.spec.ts
 │       └── shadow-boxing-fallback.spec.ts
 ├── next.config.ts                # Serwist integration (incl. additionalPrecacheEntries), HTTP headers, strict config
 ├── postcss.config.mjs            # Tailwind CSS v4 PostCSS plugin
-├── package.json                  # Scripts (--webpack for Next 16 + Serwist dev/build, typecheck)
+├── package.json                  # Scripts (--webpack for Next 16 + Serwist dev/build, typecheck, test)
 ├── tsconfig.json                 # strict: true, noUncheckedIndexedAccess: true, jsx: react-jsx, @serwist/next/typings
-├── vitest.config.ts              # Added in Phase 1 / Hat 4
+├── vitest.config.ts              # Vitest node config with @/ alias (Phase 1)
 └── playwright.config.ts          # Added in Hat 4
 ```
 
