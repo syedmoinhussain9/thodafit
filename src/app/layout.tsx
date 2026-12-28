@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PRE_PAINT_THEME_SCRIPT } from "@/lib/themeCache";
@@ -49,10 +50,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script
-          // Tiny synchronous visual-cache script prevents wrong-theme flash before async Dexie hydration.
-          dangerouslySetInnerHTML={{ __html: PRE_PAINT_THEME_SCRIPT }}
-        />
+        <Script
+          id="thodafit-theme-cache"
+          strategy="beforeInteractive"
+        >
+          {PRE_PAINT_THEME_SCRIPT}
+        </Script>
       </head>
       <body>
         <AppShell>{children}</AppShell>

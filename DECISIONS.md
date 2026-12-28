@@ -90,4 +90,9 @@
 - **Decision:** Allow `'unsafe-eval'` in `script-src` and `ws: wss:` in `connect-src` strictly when `process.env.NODE_ENV !== "production"` inside `next.config.ts`. Also add an explicit `typeof indexedDB === "undefined"` check and `await db.open()` inside `AppShell.tsx`'s `useLiveQuery` `try/catch` so blocked/unavailable storage resolves straight to `ErrorFallback`.
 - **Consequences:** Dev hydration and HMR work cleanly while production remains strictly locked (`eval()` hits = `0` across all 11 prod chunks, zero `'unsafe-eval'` or `ws:` in prod headers).
 
+## ADR-019: `next/script` `beforeInteractive` & Stale Browser/SW Diagnosis for `PersistentHeader`/`PPR`
+- **Context:** React 19 warned about raw `<script dangerouslySetInnerHTML={...} />` in `src/app/layout.tsx:52`, and the user's browser reported `Cannot read properties of undefined (reading 'PPR')` referencing `src/components/layout/PersistentHeader.tsx:51:100`.
+- **Decision:** Replace the raw `<script>` with `<Script id="thodafit-theme-cache" strategy="beforeInteractive">{PRE_PAINT_THEME_SCRIPT}</Script>` from `next/script`. Confirmed via disk scan, `git log --all`, `public/sw.js`, and fresh headless Chromium (`chrome-headless-shell-1259`) on clean `.next` that `PersistentHeader.tsx` does not exist anywhere in this repo — the `PPR` error came from stale browser cache / an earlier Service Worker registered on `localhost:3000`.
+- **Consequences:** Zero console errors, zero runtime exceptions, and zero CSP errors across both `dev` and `prod` in fresh headless Chromium while preserving pre-paint `data-theme` application. Note for `/hat-4-harden`: Chromium flagged `notifications` as an unrecognized feature inside `Permissions-Policy`.
+
 ---

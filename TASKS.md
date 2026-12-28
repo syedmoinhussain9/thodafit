@@ -46,6 +46,7 @@
 
 ## Maintenance Sprint — 2026-12-28
 - [x] Fix dev hydration blocker leaving fresh `/` stuck on `PageSkeleton`: gate `'unsafe-eval'` and `ws: wss:` in `next.config.ts` strictly behind `NODE_ENV !== "production"` (production CSP stays strict), and add explicit `typeof indexedDB === "undefined"` + `await db.open()` guard inside `AppShell.tsx`.
+- [x] Resolve `RootLayout` React 19 script warning (`next/script` `strategy="beforeInteractive"`) and verify zero `reading 'PPR'` / `PersistentHeader` errors on clean `.next` + fresh headless Chromium (`dev` and `prod` redirect `/` → `/onboarding` cleanly with pre-paint `athletics` theme).
 
 ## Hat 4 — Harden (`hat-4-harden`: QA, Offline & Security Hardening)
 - [ ] Write and pass Vitest unit & integration tests for all `/src/core/engines`, `Dexie.js` daily log isolation, and backup round-trips.
