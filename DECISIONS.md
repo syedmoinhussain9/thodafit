@@ -65,4 +65,9 @@
 - **Decision:** Load `Inter` and `Noto Sans Devanagari` via `next/font/google` (self-hosted automatically at build time) and explicitly pass `--webpack` on Next.js build scripts when `@serwist/next` runs (keeping SW disabled during local dev).
 - **Consequences:** Crisp offline Devanagari rendering with zero external requests and reliable Service Worker precache generation.
 
+## ADR-014: Phase 0 Locked Versions & `serwist@9.6.0` Config Placement
+- **Context:** Scaffolding Phase 0 installed `next@16.5.3`, `react@19.3.1`, `react-dom@19.3.1`, `tailwindcss@4.3.5`, `@tailwindcss/postcss@4.3.5`, `@serwist/next@9.6.0`, `serwist@9.6.0`, and `typescript@5.9.3`. Strict TypeScript rejected `additionalPrecacheEntries` inside `new Serwist({...})` in `src/app/sw.ts`.
+- **Decision:** Keep `--webpack` on both `dev` and `build` scripts (`next dev --webpack`, `next build --webpack`), declare `additionalPrecacheEntries` inside `withSerwistInit` in `next.config.ts` (keyed by `VERCEL_GIT_COMMIT_SHA ?? "phase-0"`), set `types: ["@serwist/next/typings"]` with `webworker` lib in `tsconfig.json`, and gitignore generated `public/sw.js*`.
+- **Consequences:** Zero TypeScript errors, clean webpack production build producing a 42 KB `public/sw.js` precaching all routes, icons, manifest, and self-hosted `.woff2` fonts.
+
 ---

@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/*
+ * ThodaFit Design System — 5 Lightweight Sport Themes
+ * Zero warning-red tokens anywhere. Athletics #B85A3A is warm track-clay terracotta.
+ */
+
+:root,
+html[data-theme="default"] {
+  --bg-surface: #f8f9f7;
+  --bg-card: #ffffff;
+  --bg-muted: #eef1ee;
+  --border-subtle: #dce2dc;
+  --divider: #e8ece8;
+  --text-main: #1f2933;
+  --text-muted: #52606d;
+  --accent-primary: #3e7c59;
+  --accent-hover: #326649;
+  --accent-on-primary: #ffffff;
+  --accent-soft: #e6f2ec;
+  --accent-soft-text: #235239;
+  --focus-ring: #3e7c59;
+  --progress-track: #e2e8e3;
+  --progress-fill: #3e7c59;
+  --progress-over: #7b8794;
+}
+
+html[data-theme="army"] {
+  --bg-surface: #f2f3ee;
+  --bg-card: #fafbf8;
+  --bg-muted: #e6e8e1;
+  --border-subtle: #d1d5c9;
+  --divider: #e0e3d9;
+  --text-main: #242922;
+  --text-muted: #545b50;
+  --accent-primary: #4b5d3b;
+  --accent-hover: #3e4d31;
+  --accent-on-primary: #ffffff;
+  --accent-soft: #e4e9df;
+  --accent-soft-text: #334127;
+  --focus-ring: #4b5d3b;
+  --progress-track: #dce0d5;
+  --progress-fill: #4b5d3b;
+  --progress-over: #757c70;
+}
+
+html[data-theme="badminton"] {
+  --bg-surface: #f4f9f6;
+  --bg-card: #ffffff;
+  --bg-muted: #e6efea;
+  --border-subtle: #cee0d7;
+  --divider: #ddeae3;
+  --text-main: #1a2e26;
+  --text-muted: #4d655b;
+  --accent-primary: #1f7a5a;
+  --accent-hover: #186349;
+  --accent-on-primary: #ffffff;
+  --accent-soft: #e1f3ec;
+  --accent-soft-text: #14523c;
+  --focus-ring: #1f7a5a;
+  --progress-track: #d8e7df;
+  --progress-fill: #1f7a5a;
+  --progress-over: #6b7f76;
+}
+
+html[data-theme="cricket"] {
+  --bg-surface: #f9f8f3;
+  --bg-card: #ffffff;
+  --bg-muted: #eeede6;
+  --border-subtle: #dddcd2;
+  --divider: #e7e6dd;
+  --text-main: #222921;
+  --text-muted: #545c52;
+  --accent-primary: #2e6f40;
+  --accent-hover: #255a34;
+  --accent-on-primary: #ffffff;
+  --accent-soft: #e6f0e8;
+  --accent-soft-text: #1e4d2b;
+  --focus-ring: #2e6f40;
+  --progress-track: #e0e2d8;
+  --progress-fill: #2e6f40;
+  --progress-over: #757d73;
+}
+
+html[data-theme="athletics"] {
+  --bg-surface: #faf6f4;
+  --bg-card: #ffffff;
+  --bg-muted: #f1eae6;
+  --border-subtle: #e4d7d1;
+  --divider: #ede3de;
+  --text-main: #262120;
+  --text-muted: #615552;
+  --accent-primary: #b85a3a;
+  --accent-hover: #9f4b2f;
+  --accent-on-primary: #ffffff;
+  --accent-soft: #f5e5df;
+  --accent-soft-text: #7a351e;
+  --focus-ring: #b85a3a;
+  --progress-track: #ebded8;
+  --progress-fill: #b85a3a;
+  --progress-over: #847570;
+}
+
+@theme inline {
+  --color-surface: var(--bg-surface);
+  --color-card: var(--bg-card);
+  --color-muted-surface: var(--bg-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-divider: var(--divider);
+  --color-main: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-on: var(--accent-on-primary);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-text: var(--accent-soft-text);
+  --color-focus-ring: var(--focus-ring);
+  --color-progress-track: var(--progress-track);
+  --color-progress-fill: var(--progress-fill);
+  --color-progress-over: var(--progress-over);
+
+  --font-sans: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-family: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Crisp accessible focus ring across all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Devanagari matra-safe defaults for controls */
+  button,
+  a,
+  [role="button"] {
+    line-height: 1.45;
+  }
+}
+
+/* Subtle notebook/sport seam dividers — zero photographic backgrounds */
+.motif-divider {
+  border-top: 1px solid var(--divider);
+}
+
+html[data-theme="cricket"] .motif-divider {
+  border-top-style: dashed;
+}
+
+html[data-theme="default"] .motif-notebook-bar {
+  background-image: radial-gradient(var(--border-subtle) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.tap-target {
+  min-width: 44px;
+  min-height: 44px;
+}

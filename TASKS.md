@@ -3,11 +3,13 @@
 ## Hat 3 — Prototype (`hat-3-prototype`: Multi-Phase Vertical-Slice Build)
 
 ### Phase 0: Project Scaffold & Offline Shell
-- [ ] Initialize Next.js (App Router) with strict TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`), Tailwind CSS, and Vitest/Playwright config.
-- [ ] Configure `next/font/google` build-time self-hosted `Inter` and `Noto Sans Devanagari` fonts (offline-safe in Airplane Mode).
-- [ ] Configure `Serwist` (`src/app/sw.ts`, `src/app/manifest.ts`, `public/icons/*`, `--webpack` build script, SW disabled in dev) and `next.config.ts` security headers/CSP.
-- [ ] Implement the complete 5 `data-theme` CSS variable palettes (`default`, `army`, `badminton`, `cricket`, `athletics` with `#B85A3A` + `--accent-soft-text`) and lightweight inline vector `ThemeMotif.tsx` in `globals.css` with zero warning-red tokens.
-- [ ] Build `AppShell.tsx` (pre-paint `themeCache.ts` `<head>` script + async Dexie hydration skeleton + `ErrorFallback.tsx`), `BottomNav.tsx` (`100dvh`, `safe-area-inset-bottom`, `44px` targets), and `AvatarIcon.tsx` (5 local SVGs).
+- [x] Initialize Next.js (App Router) with strict TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`) and Tailwind CSS v4.
+- [x] Configure `next/font/google` build-time self-hosted `Inter` and `Noto Sans Devanagari` fonts (verified `.woff2` precached in `public/sw.js`).
+- [x] Configure `Serwist` (`src/app/sw.ts`, `src/app/manifest.ts`, `public/icons/*`, `--webpack` scripts, SW disabled in dev) and `next.config.ts` security headers/CSP.
+- [x] Implement the complete 5 `data-theme` CSS variable palettes (`default`, `army`, `badminton`, `cricket`, `athletics` with `#B85A3A` + `--accent-soft-text`) and lightweight inline vector `ThemeMotif.tsx` in `globals.css` with zero warning-red tokens.
+- [x] Build `AppShell.tsx` (pre-paint `themeCache.ts` `<head>` script), `BottomNav.tsx` (`100dvh`, `safe-area-inset-bottom`, `scroll-padding-bottom`, `>= 44px` targets), and honest minimal Phase-0 shells for `/`, `/onboarding`, `/my-stuff`, and `/profile`.
+- [ ] Configure Vitest & Playwright configs (moved to Phase 1 / Hat 4 with test dependencies).
+- [ ] Add async Dexie hydration skeleton + `ErrorFallback.tsx` (wired in Phase 1/2 once `ThodaFitDB` exists) and `AvatarIcon.tsx` (5 local SVGs, wired in Phase 3/4).
 
 ### Phase 1: Runnable Core (`/src/core` + `Dexie.js`)
 - [ ] Define all strict interfaces and discriminated unions in `/src/core/types/models.ts` (prefixed IDs: `ex_`, `food_`, `msg_`, `sport_`, `FoodEntry.snapshot` + `entryId`, `BackupV1`).

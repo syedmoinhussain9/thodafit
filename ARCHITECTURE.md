@@ -93,11 +93,12 @@
 │       ├── onboarding-and-today.spec.ts
 │       ├── offline-reload.spec.ts
 │       └── shadow-boxing-fallback.spec.ts
-├── next.config.ts                # Serwist integration, HTTP headers, strict config
-├── package.json                  # Scripts (explicit --webpack for Serwist dev/build if on Next 16)
-├── tsconfig.json                 # strict: true, noUncheckedIndexedAccess: true
-├── vitest.config.ts
-└── playwright.config.ts
+├── next.config.ts                # Serwist integration (incl. additionalPrecacheEntries), HTTP headers, strict config
+├── postcss.config.mjs            # Tailwind CSS v4 PostCSS plugin
+├── package.json                  # Scripts (--webpack for Next 16 + Serwist dev/build, typecheck)
+├── tsconfig.json                 # strict: true, noUncheckedIndexedAccess: true, jsx: react-jsx, @serwist/next/typings
+├── vitest.config.ts              # Added in Phase 1 / Hat 4
+└── playwright.config.ts          # Added in Hat 4
 ```
 
 ## 2. Shared TypeScript Contracts (`/src/core/types/models.ts`)
