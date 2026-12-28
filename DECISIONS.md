@@ -85,4 +85,9 @@
 - **Decision:** Use an in-page two-step confirmation panel inside `DataBackupCard.tsx`, reset `IdentityCard` / `MetricsEditorCard` via an `importVersion` key incremented only on successful backup restore (lazy `useState` init prevents clobbering during normal theme/gear edits), and defer `URL.revokeObjectURL()` by 1000 ms in `src/lib/backup.ts`.
 - **Consequences:** Zero native browser alert/confirm dialogs, rock-solid form editing alongside live Dexie queries, and reliable offline backup downloads across mobile browsers.
 
+## ADR-018: Dev-Only CSP Relaxation for `next dev --webpack` & Explicit `db.open()` Guard
+- **Context:** Fresh `npm run dev` loads stayed stuck on `PageSkeleton` with no `GET /onboarding` request. Live inspection proved 5 of 6 `next dev --webpack` client chunks (`webpack.js`, `main-app.js`, `app-pages-internals.js`, `app/layout.js`, `app/page.js`) call `eval()`/`new Function()` and `main-app.js` opens a `webpack-hmr` WebSocket, both blocked by the production-strict CSP (`script-src 'self' 'unsafe-inline'; connect-src 'self'`).
+- **Decision:** Allow `'unsafe-eval'` in `script-src` and `ws: wss:` in `connect-src` strictly when `process.env.NODE_ENV !== "production"` inside `next.config.ts`. Also add an explicit `typeof indexedDB === "undefined"` check and `await db.open()` inside `AppShell.tsx`'s `useLiveQuery` `try/catch` so blocked/unavailable storage resolves straight to `ErrorFallback`.
+- **Consequences:** Dev hydration and HMR work cleanly while production remains strictly locked (`eval()` hits = `0` across all 11 prod chunks, zero `'unsafe-eval'` or `ws:` in prod headers).
+
 ---

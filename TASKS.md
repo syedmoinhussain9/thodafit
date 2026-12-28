@@ -44,6 +44,9 @@
 - [x] Build Layer 2 customizer forms in `/my-stuff` (`CustomFoodsSection`, `CustomExercisesSection`, `CustomMessagesSection`, plus **hide, unhide, and restore-all** toggles for Layer 1 defaults).
 - [x] Build `/profile` (`IdentityCard` with 5 SVG avatars + `EN/हिं`, `MetricsEditorCard` with `cm`/`ft-in` & non-clobbering draft state, `PreferencesEditorCard` with live 5-theme switching, `DataBackupCard` with Export/Import + in-page two-step restore confirmation — zero empty Phase 2 Drive placeholder).
 
+## Maintenance Sprint — 2026-12-28
+- [x] Fix dev hydration blocker leaving fresh `/` stuck on `PageSkeleton`: gate `'unsafe-eval'` and `ws: wss:` in `next.config.ts` strictly behind `NODE_ENV !== "production"` (production CSP stays strict), and add explicit `typeof indexedDB === "undefined"` + `await db.open()` guard inside `AppShell.tsx`.
+
 ## Hat 4 — Harden (`hat-4-harden`: QA, Offline & Security Hardening)
 - [ ] Write and pass Vitest unit & integration tests for all `/src/core/engines`, `Dexie.js` daily log isolation, and backup round-trips.
 - [ ] Verify `/src/core` has zero forbidden imports (`window`, `document`, `localStorage`, `Dexie`, React, Next.js, `crypto.randomUUID()`).

@@ -27,6 +27,10 @@ export function AppShell({ children }: AppShellProps) {
 
   const queryState = useLiveQuery<ProfileQueryState>(async () => {
     try {
+      if (typeof indexedDB === "undefined") {
+        return { status: "error", profile: null };
+      }
+      await db.open();
       const profile = await db.profile.get("user");
       return { status: "ready", profile: profile ?? null };
     } catch {
