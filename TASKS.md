@@ -3,22 +3,22 @@
 ## Hat 3 — Prototype (`hat-3-prototype`: Multi-Phase Vertical-Slice Build)
 
 ### Phase 0: Project Scaffold & Offline Shell
-- [ ] Initialize Next.js (App Router) with strict TypeScript (`strict: true`) and Tailwind CSS.
-- [ ] Configure `next/font` build-time self-hosted `Inter` and `Noto Sans Devanagari` fonts (offline-safe in Airplane Mode).
-- [ ] Configure `Serwist` PWA manifest (`ThodaFit`, standalone mode, app icons) and service worker precaching.
-- [ ] Implement the 5 `data-theme` CSS variable palettes (`default`, `army`, `badminton`, `cricket`, `athletics` using warm terracotta `#B85A3A`) in `globals.css` with zero warning-red tokens.
-- [ ] Build the mobile-first layout shell and 3-tab bottom navigation (`Today`, `My Stuff`, `Profile`).
+- [ ] Initialize Next.js (App Router) with strict TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`), Tailwind CSS, and Vitest/Playwright config.
+- [ ] Configure `next/font/google` build-time self-hosted `Inter` and `Noto Sans Devanagari` fonts (offline-safe in Airplane Mode).
+- [ ] Configure `Serwist` (`src/app/sw.ts`, `src/app/manifest.ts`, `public/icons/*`, `--webpack` build script, SW disabled in dev) and `next.config.ts` security headers/CSP.
+- [ ] Implement the complete 5 `data-theme` CSS variable palettes (`default`, `army`, `badminton`, `cricket`, `athletics` with `#B85A3A` + `--accent-soft-text`) and lightweight inline vector `ThemeMotif.tsx` in `globals.css` with zero warning-red tokens.
+- [ ] Build `AppShell.tsx` (pre-paint `themeCache.ts` `<head>` script + async Dexie hydration skeleton + `ErrorFallback.tsx`), `BottomNav.tsx` (`100dvh`, `safe-area-inset-bottom`, `44px` targets), and `AvatarIcon.tsx` (5 local SVGs).
 
 ### Phase 1: Runnable Core (`/src/core` + `Dexie.js`)
-- [ ] Define all strict interfaces and discriminated unions in `/src/core/types/models.ts` (including prefixed IDs: `ex_`, `food_`, `msg_`, `sport_`).
+- [ ] Define all strict interfaces and discriminated unions in `/src/core/types/models.ts` (prefixed IDs: `ex_`, `food_`, `msg_`, `sport_`, `FoodEntry.snapshot` + `entryId`, `BackupV1`).
 - [ ] Author bilingual UI dictionaries in `/src/core/i18n/en.ts` and `/src/core/i18n/hi.ts` (casual conversational Devanagari Hindi).
 - [ ] Author production Layer 1 bilingual JSON catalogs meeting locked minimums:
   - [ ] `exercises.json` (≥ 30 items: all 6 equipment types, all 5 themes/general, ≥ 4 wrestler plate/band drills, ≥ 6 `low_battery` stretches, ≥ 4 `cooldown` yoga poses).
-  - [ ] `desi_foods.json` (≥ 40 items: everyday Indian home foods, ≥ 6 sweets, ≥ 2 supplements).
+  - [ ] `desi_foods.json` (≥ 40 items: everyday Indian home foods, ≥ 6 sweets, ≥ 2 supplements, `isSwapSource` tags).
   - [ ] `messages.json` (≥ 35 items: all triggers + `sport_fact` items for all 5 themes).
   - [ ] `sports_guide.json` (4 starter sports: `tennis`, `badminton`, `cricket`, `boxing`).
-- [ ] Implement pure engines (zero browser/React/`Dexie`/`crypto.randomUUID()` calls): `bmiBmr.ts` (`cm`/`ft-in`, `age` 13–100, maintenance brackets, `1.0`/`1.2 g/kg` protein), `chartGenerator.ts` (70-30 rule, `YYYY-MM-DD` deterministic seed, `floor_only` fallback, 1 rotated wrestler drill), `naturalSwap.ts` (strict veg excluding eggs, proportional `qty × protein`), `shadowBoxing.ts`, `catalogMerger.ts` (non-destructive soft-hide via prefixed `hiddenDefaultIds`).
-- [ ] Implement `/src/lib/db.ts` (`Dexie.js` 6-table schema, local `YYYY-MM-DD` keys, UUID helper) and `/src/lib/backup.ts` (versioned JSON Export/Import validator).
+- [ ] Implement pure engines (zero browser/React/`Dexie`/`crypto.randomUUID()` calls): `bmiBmr.ts` (`cm`/`ft-in`, `age` 13–100, maintenance brackets, `1.0`/`1.2 g/kg` protein, sleep/walk clamps), `chartGenerator.ts` (FNV-1a/mulberry32 deterministic `YYYY-MM-DD` seed, 70-30 rule, `floor_only` fallback, 1 rotated wrestler drill), `naturalSwap.ts` (strict veg excluding eggs, proportional `qty × protein`), `shadowBoxing.ts` (pure cue sequence & elapsed selector), `catalogMerger.ts` (non-destructive soft-hide + `selectChillMessage` precedence).
+- [ ] Implement `/src/lib/date.ts` (local `YYYY-MM-DD`, `diffCalendarDays`, UUID helper), `/src/lib/themeCache.ts`, `/src/lib/db.ts` (`ThodaFitDB` v1 stores/indexes), and `/src/lib/backup.ts` (≤ 5 MB guard, strict runtime validation, atomic Dexie `"rw"` replace-on-import).
 
 ### Phase 2: Honest Onboarding Flow (`/onboarding`)
 - [ ] Build 4-step onboarding wizard (BMI/BMR with `cm`/`ft-in` toggle, `kg`, `age` 13–100, honest disclaimer → Veg/Non-Veg & `weeklyDays` brackets → Equipment picker → 5-theme live preview).

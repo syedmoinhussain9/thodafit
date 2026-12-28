@@ -30,4 +30,39 @@
 - **Decision:** Use manual JSON Export/Import in MVP, and add optional client-side Google Drive `appDataFolder` sync in Phase 2.
 - **Consequences:** User owns 100% of their data; zero backend database maintenance.
 
+## ADR-007: Atomic Replace-on-Import Transaction & Strict Runtime Validation
+- **Context:** A corrupted, oversized, or partially valid backup file must never wipe or leave half-imported user health logs in IndexedDB.
+- **Decision:** Validate backup files (`<= 5 MB`, `app === "thodafit"`, `schemaVersion === 1`, strict runtime type guards with zero `any`) completely in memory first, then clear and write all 6 tables inside one atomic Dexie `"rw"` transaction.
+- **Consequences:** Failed or aborted imports roll back automatically; existing user data stays 100% intact.
+
+## ADR-008: Immutable `FoodEntry.snapshot` for Safe History
+- **Context:** Users can delete custom foods or hide Layer 1 defaults, which would otherwise break past `dailyLogs` macro totals or render `undefined` labels.
+- **Decision:** Assign each logged food entry a unique `entryId` UUID and store an immutable log-time `snapshot` (`name`, `unit`, `calories`, `protein`, `diet`, `isSweet`, `isSupplement`), with graceful catalog lookup / `"Removed item"` fallback for legacy entries.
+- **Consequences:** Editing or removing catalog items never mutates yesterday's logged calories or crashes rendering, and deleting one of two identical items removes only the chosen entry.
+
+## ADR-009: Deterministic `YYYY-MM-DD` Routine Seeding (No Persisted Routine Arrays)
+- **Context:** Reloading Today should show the same 3–4 exercises, without storing generated exercise arrays in IndexedDB or needing manual resets when users change equipment/themes.
+- **Decision:** Hash `${dateKey}:${sportTheme}` (FNV-1a → mulberry32 PRNG) inside pure `chartGenerator.ts` so daily routines stay stable per local calendar date and immediately reflect equipment/theme changes.
+- **Consequences:** Leaner IndexedDB schema, simpler backups, and predictable unit tests.
+
+## ADR-010: Pre-Paint `themeCache` Mirror & Async Dexie Hydration Gate
+- **Context:** IndexedDB is asynchronous, which causes a brief wrong-theme flash or accidental `/onboarding` redirect flash on reload.
+- **Decision:** Mirror only `sportTheme` (and `lang`) into a non-authoritative `localStorage` key read by a tiny synchronous `<head>` inline script (wrapped in `try/catch`). Render neutral skeleton cards while `useLiveQuery` is pending (`undefined`), redirecting to `/onboarding` only on explicit `null`.
+- **Consequences:** Zero theme/route flicker while keeping IndexedDB as the single authoritative source of truth.
+
+## ADR-011: `lastTrigger` Precedence Matrix
+- **Context:** Users may toggle Sick Mode, return after 3+ days, and log food or walks on the same day.
+- **Decision:** Keep `profile.isSickMode` as a hard top-priority override for `ChillMessageBanner`; otherwise show the most recent action trigger (`dailyLogs.lastTrigger`, with deterministic same-event tie-breaker `sweets > natural_swap > workout_complete > low_battery > long_sleep > walk_logged`), falling back to `return_gap` (`>= 3` calendar days) and then `greeting`/`sport_fact`.
+- **Consequences:** Predictable, calm messaging with zero guilt-inducing conflicts.
+
+## ADR-012: Pure `shadowBoxing` State Machine + Web Audio/Speech Adapter
+- **Context:** Mobile browsers vary wildly in `window.speechSynthesis` voices and autoplay policies; bundling MP3 bells hurts offline weight and licensing simplicity.
+- **Decision:** Keep combo sequencing and cue timing pure in `/src/core/engines/shadowBoxing.ts`, synthesize round bells via Web Audio API in `/src/lib/audioAdapter.ts`, and auto-fallback to high-contrast visual cues if SpeechSynthesis is missing or muted.
+- **Consequences:** Tiny zero-asset offline footprint and reliable behavior across iOS Safari, Android Chrome, and desktop.
+
+## ADR-013: Build-Time `next/font/google` Self-Hosting & Serwist `--webpack` Build Mode
+- **Context:** Airplane Mode forbids runtime Google Fonts CDN fetches, and `@serwist/next` relies on webpack plugin hooks that conflict with Turbopack defaults.
+- **Decision:** Load `Inter` and `Noto Sans Devanagari` via `next/font/google` (self-hosted automatically at build time) and explicitly pass `--webpack` on Next.js build scripts when `@serwist/next` runs (keeping SW disabled during local dev).
+- **Consequences:** Crisp offline Devanagari rendering with zero external requests and reliable Service Worker precache generation.
+
 ---

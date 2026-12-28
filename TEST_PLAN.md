@@ -20,13 +20,16 @@
 
 ## 2. Integration Tests (IndexedDB + Backup)
 - **Onboarding Persistence:** Completing onboarding writes `profile` to `ThodaFitDB` and unlocks `/` on reload.
-- **Daily Log Isolation & Triggers:** Logging food on `2026-12-28` does not mutate `2026-12-27`; `return_gap` fires at `>= 3` calendar days since previous log (never on first-ever visit); `profile.isSickMode` stays sticky across days and hides `MoveCard` only; `Low Battery` preserves already-checked normal exercise IDs silently; `ShadowBoxingModal` stays standalone (no auto-checked exercise).
-- **Export / Import Round-Trip:** Exporting `thodafit-backup-v1.json`, clearing IndexedDB, and importing the file restores profile, logs, custom items, and hidden IDs identically.
+- **Daily Log Isolation & Triggers:** Logging food on `2026-12-28` does not mutate `2026-12-27`; `return_gap` fires at `>= 3` calendar days since previous log (never on first-ever visit); `profile.isSickMode` stays sticky across days and overrides `ChillMessageBanner` while hiding `MoveCard` only; `Low Battery` preserves already-checked normal exercise IDs silently; `ShadowBoxingModal` stays standalone (no auto-checked exercise).
+- **Historical `FoodEntry.snapshot` Safety:** Logging a custom food, then deleting it (or hiding a Layer 1 food), leaves past `dailyLogs` macro totals and display names intact; deleting one of two identical food entries removes only the targeted `entryId`.
+- **Export / Import Round-Trip & Atomic Rollback:** Exporting `thodafit-backup-v1.json`, clearing IndexedDB, and importing restores all 6 tables identically. Files `> 5 MB`, invalid JSON, wrong `schemaVersion`, or invalid field shapes are rejected before any DB write; a simulated write error inside the `"rw"` transaction leaves existing data untouched.
 
 ## 3. Offline & Failure Tests (Playwright / DevTools)
 - **Full Airplane Mode:** Load app once, enable Offline mode, reload `/`, `/my-stuff`, and `/profile`. Verify zero broken assets, self-hosted `Inter` + `Noto Sans Devanagari` fonts rendering, working language switch, and working theme switch.
-- **Shadow Boxing Audio Fallback:** Mock missing `window.speechSynthesis`; verify modal still runs round timer, flashes visual combos, and plays Web Audio bell without throwing errors.
+- **Pre-Paint Theme Cache Fallback:** Clear/block `localStorage` and reload `/`; app safely defaults without throwing and hydrates theme from IndexedDB with zero `/onboarding` flash.
+- **Shadow Boxing Audio Fallback:** Mock missing `window.speechSynthesis`; verify modal still runs round timer, flashes visual combos, closes on `Escape`, and plays Web Audio bell without throwing errors.
 - **Corrupted Backup File:** Attempt to import malformed JSON or wrong schema version; verify graceful inline error and untouched existing IndexedDB data.
+- **Mobile Viewport & Devanagari Layout:** At `360px` width in both `EN` and `हिं`, verify zero horizontal overflow, unclipped Devanagari matras on pills/buttons, `>= 44px` tap targets, and bottom-nav safe-area clearance.
 
 ## 4. Boundary Tests
 - **Extreme Inputs:** Height `100cm`–`230cm`, Weight `30kg`–`200kg`, Age `13`–`100`, Walk `1`–`300` min, Sleep engine `0`–`16` hrs (UI slider clamped to `4`–`12` hrs)—no `NaN` or division-by-zero errors.
