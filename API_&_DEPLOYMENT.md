@@ -1,6 +1,3 @@
-### 11. `API_&_DEPLOYMENT.md`
-
-```markdown
 # API_&_DEPLOYMENT.md — Track B (Web App / PWA) Operations
 
 ## 1. API Routes & Backend Architecture
@@ -40,4 +37,4 @@ NEXT_PUBLIC_GOOGLE_CLIENT_ID=""
 * Zero third-party analytics scripts, zero tracking cookies, and zero server-side logging of health metrics.
 * All personal metrics (BMI, food, sleep, sickness) remain strictly on the user's device unless the user explicitly exports a JSON file or opts into Phase 2 Google Drive `appDataFolder` sync.
 
-```
+---

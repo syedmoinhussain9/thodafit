@@ -1,6 +1,3 @@
-### 9. `DECISIONS.md`
-
-```markdown
 # DECISIONS.md — Architectural Decision Records (ADRs)
 
 ## ADR-001: 100% Offline-First, Zero-Backend MVP
@@ -33,4 +30,4 @@
 - **Decision:** Use manual JSON Export/Import in MVP, and add optional client-side Google Drive `appDataFolder` sync in Phase 2.
 - **Consequences:** User owns 100% of their data; zero backend database maintenance.
 
-```
+---

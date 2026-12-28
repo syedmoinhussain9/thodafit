@@ -1,6 +1,3 @@
-### 6. `UI_SPEC.md`
-
-```markdown
 # UI_SPEC.md — Screens, Hierarchy & User Flows
 
 ## 1. Route Inventory
@@ -77,4 +74,4 @@ ProfilePage
 * **Zero Equipment Selected:** `chartGenerator` falls back cleanly to `floor_only` and `wall` exercises—never renders an empty workout card.
 * **Custom Item in Single Language:** If user adds a custom food in English and switches app to Hindi, the custom item renders its entered name cleanly without blank text.
 
-```
+---

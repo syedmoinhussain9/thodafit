@@ -1,6 +1,3 @@
-### 3. `SKILL.md`
-
-```markdown
 # SKILL.md — Stack Conventions & Anti-Patterns
 
 ## 1. Framework & TypeScript Conventions
@@ -31,4 +28,4 @@
 - **NO** external audio MP3/WAV files for shadow boxing bells—synthesize cleanly via Web Audio API.
 - **NO** mandatory Google Sign-In or account creation screens.
 
-```
+---

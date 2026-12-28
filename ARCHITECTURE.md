@@ -1,5 +1,3 @@
-### 7. `ARCHITECTURE.md`
-```markdown
 # ARCHITECTURE.md — System & Technical Architecture
 
 ## 1. Directory Tree
@@ -58,4 +56,4 @@
 * **No Global Redux/Zustand:** `useLiveQuery` from `dexie-react-hooks` binds React components directly to IndexedDB tables.
 * **Engine Purity:** Every function in `/src/core/engines` is pure (data in → data out). Side effects (audio playback, IndexedDB writes, file downloads) live strictly in `/src/lib` and `/src/app`.
 
-```
+---

@@ -1,5 +1,3 @@
-### 2. `AGENTS.md`
-```markdown
 # AGENTS.md — ThodaFit Agent Constitution
 
 All AI coding agents operating on this repository must obey this constitution without exception.
@@ -26,5 +24,4 @@ Before ending **any** Hat, sprint, or task batch, the agent MUST update and sync
 - Visual token or layout changes → update `DESIGN.md` / `UI_SPEC.md`
 - New architectural tradeoffs → append an ADR to `DECISIONS.md`
 - New test cases or bug regressions → update `TEST_PLAN.md`
-
-```
+---

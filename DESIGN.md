@@ -1,6 +1,3 @@
-### 5. `DESIGN.md`
-
-```markdown
 # DESIGN.md — Visual Aesthetic & UX System
 
 ## 1. Visual Aesthetic: "Calm Digital Register"
@@ -38,4 +35,4 @@ Warning red is strictly banned across all 5 themes. Over-calorie states or misse
 - **TTS Unavailable (Shadow Boxing):** If `window.speechSynthesis` is unsupported or muted, Shadow Boxing automatically switches to large, high-contrast visual combo flashes + Web Audio bell.
 - **Invalid Backup Import:** Calm inline message (*"That file doesn't look like a valid ThodaFit backup. Your current data is untouched."*) using muted neutral styling.
 
-```
+---

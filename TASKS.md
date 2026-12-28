@@ -1,6 +1,3 @@
-### 10. `TASKS.md`
-
-```markdown
 # TASKS.md — Phased Vertical-Slice Implementation Checklist
 
 ## Phase 0: Project Scaffold & Offline Shell
@@ -42,4 +39,4 @@
 - [ ] Add optional Google Drive `appDataFolder` sync adapter (`driveSyncAdapter.ts`) in Profile.
 - [ ] Port UI shell to React Native + Expo reusing `/src/core` verbatim.
 
-```
+---

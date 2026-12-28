@@ -1,5 +1,3 @@
-### 8. `TEST_PLAN.md`
-```markdown
 # TEST_PLAN.md — Verification & QA Strategy
 
 ## 1. Unit Tests (`Vitest` — `/src/core/engines`)
@@ -30,4 +28,4 @@
 - **Extreme Inputs:** Height `100cm`–`230cm`, Weight `30kg`–`200kg`, Sleep `0`–`16` hrs—no `NaN` or division-by-zero errors.
 - **Empty States:** Zero food logged, zero exercises checked, zero custom items—all cards render calm empty states.
 
-```
+---

@@ -1,6 +1,3 @@
-### 1. `README.md`
-
-```markdown
 # ThodaFit — 0.1% Better Every Day
 
 **ThodaFit** (*थोड़ा फिट — रोज़ बस 0.1% बेहतर*) is an offline-first, zero-guilt personal health register and sports companion built for busy 9-to-5 users who want basic home movement, honest desi food awareness, and functional athletic fitness without gym-bro pressure, streaks, or spying sensors.

@@ -1,6 +1,3 @@
-### 4. `PRD.md`
-
-```markdown
 # PRD.md — Product Requirements Document
 
 ## 1. Problem Statement
@@ -56,4 +53,4 @@ Most fitness apps target extreme aesthetics, overwhelm 9-to-5 workers with gram-
 - **100% Free & Unlocked:** Every feature is permanently unlocked with zero paywalls.
 - **Future Option (Post-MVP):** Optional non-intrusive supporter link or banner ads on secondary tabs only (never during onboarding or Shadow Boxing).
 
-```
+---
