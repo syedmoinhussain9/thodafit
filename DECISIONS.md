@@ -105,4 +105,9 @@
 - **Decision:** Store optional `colorMode?: "light" | "dark"` on `Preferences` (zero Dexie schema bump, backward-compatible with `schemaVersion: 1` backups), mirror to `themeCache` with `prefers-color-scheme: dark` pre-paint fallback (`data-mode`), add Sun/Moon toggle in `AppHeader` (hiding tagline pill on `< 640px`), replace `AppFooter` with two-line centered attribution (`© 2026 S. M. Hussain`, omitting "open-source" while repo is private), native `<dialog>` Privacy modal, `navigator.share` → clipboard → manual fallback, public GitHub profile link (`https://github.com/syedmoinhussain9`), and lock `KhelKiPathshala` pills to `grid-cols-2` + `whitespace-nowrap`.
 - **Consequences:** All 10 theme × mode combinations render cleanly with zero flash, `Badminton` stays on one line across `360px` and `1280px`, and legacy v1 backups remain valid.
 
+## ADR-022: Level 1–5 Real Combo Engine & `Words`/`1-2-3` Coach Callouts for Shadow Boxing
+- **Context:** Single disconnected moves on a ~4s timer felt too slow and unrealistic beyond day-1 beginners.
+- **Decision:** Upgrade pure `shadowBoxing.ts` to 5 intensity/skill levels (default `2: Rhythm`) with structured multi-punch combinations using standard boxing numbering (`1–6`, Body, Slip/Duck/Roll/Feint/Step), no-immediate-repeat RNG selection, dynamic `ms` burst intervals (`base`: L1 `3200ms` → L5 `680ms` + slight per-extra-step scaling), and level-scaled TTS `speechRate` (`0.95` → `1.45`). Drive bursts on a dedicated `setTimeout` chain independent of the 1s round countdown so level/callout switches apply smoothly mid-round with zero garbled speech overlap.
+- **Consequences:** Level 5 fires crisp rapid bursts (`1-1-1`, `1-1-5-2-3`, `1-2-Body 3-6-2`, `1-2-3-4-Roll-2`) with scannable bold punch chips and optional compact number legend, while Level 1 remains calm for beginners.
+
 ---

@@ -1,11 +1,25 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
-  buildShadowBoxingPlan,
-  getActiveCueAtElapsed,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
+import { createPrng, hashSeed } from "@/core/engines/chartGenerator";
+import {
+  formatComboSpoken,
+  formatStepChip,
+  getComboIntervalMs,
+  getLevelSpeechRate,
   getShadowBoxingPhase,
+  pickNextCombo,
+  SHADOW_BOXING_LEVELS,
+  type BoxingCombo,
+  type CalloutStyle,
   type RoundDurationSec,
+  type ShadowBoxingLevel,
 } from "@/core/engines/shadowBoxing";
 import type { Dictionary } from "@/core/i18n/en";
 import type { Language } from "@/core/types/models";
@@ -37,27 +51,70 @@ export function ShadowBoxingModal({
 }: ShadowBoxingModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const audioRef = useRef<AudioAdapter | null>(null);
-  const lastSpokenCueIndexRef = useRef<number>(-1);
+  const comboTimerRef = useRef<number | null>(null);
+  const rngRef = useRef<() => number>(createPrng(hashSeed(seedKey)));
+  const lastComboIdRef = useRef<string | undefined>(undefined);
 
   const [durationSec, setDurationSec] = useState<RoundDurationSec>(120);
+  const [level, setLevel] = useState<ShadowBoxingLevel>(2);
+  const [calloutStyle, setCalloutStyle] = useState<CalloutStyle>("words");
   const [elapsedSec, setElapsedSec] = useState<number>(0);
   const [hasStarted, setHasStarted] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
-
-  const plan = useMemo(
-    () => buildShadowBoxingPlan(durationSec, seedKey),
-    [durationSec, seedKey]
-  );
+  const [activeCombo, setActiveCombo] = useState<BoxingCombo | null>(null);
+  const [pulseSeq, setPulseSeq] = useState(0);
 
   const phase = getShadowBoxingPhase(elapsedSec, durationSec, isPaused, hasStarted);
-  const activeCue = getActiveCueAtElapsed(plan, elapsedSec);
   const remainingSec = Math.max(0, durationSec - elapsedSec);
 
-  // Initialize audio adapter once per open session and dispose on close/unmount.
+  const clearComboTimer = useCallback((): void => {
+    if (comboTimerRef.current !== null) {
+      window.clearTimeout(comboTimerRef.current);
+      comboTimerRef.current = null;
+    }
+  }, []);
+
+  const triggerComboBurst = useCallback(
+    (
+      targetLevel: ShadowBoxingLevel,
+      targetStyle: CalloutStyle,
+      targetLang: Language,
+      speakNow: boolean
+    ): void => {
+      clearComboTimer();
+      const nextCombo = pickNextCombo(
+        targetLevel,
+        rngRef.current,
+        lastComboIdRef.current
+      );
+      lastComboIdRef.current = nextCombo.id;
+      setActiveCombo(nextCombo);
+      setPulseSeq((prev) => prev + 1);
+
+      if (speakNow) {
+        const spoken = formatComboSpoken(nextCombo, targetStyle, targetLang);
+        audioRef.current?.speakCue(spoken, targetLang, {
+          rate: getLevelSpeechRate(targetLevel),
+        });
+      }
+
+      const intervalMs = getComboIntervalMs(
+        targetLevel,
+        nextCombo.steps.length
+      );
+      comboTimerRef.current = window.setTimeout(() => {
+        triggerComboBurst(targetLevel, targetStyle, targetLang, speakNow);
+      }, intervalMs);
+    },
+    [clearComboTimer]
+  );
+
+  // Initialize audio adapter & dialog once per open session; dispose cleanly on close/unmount.
   useEffect(() => {
     if (!isOpen) return;
+    rngRef.current = createPrng(hashSeed(`${seedKey}:${durationSec}`));
     const adapter = createAudioAdapter();
     audioRef.current = adapter;
     setSpeechSupported(adapter.isSpeechSupported);
@@ -71,26 +128,31 @@ export function ShadowBoxingModal({
     }
 
     return () => {
+      clearComboTimer();
       adapter.dispose();
       audioRef.current = null;
       if (dialog && dialog.open) {
         dialog.close();
       }
-      lastSpokenCueIndexRef.current = -1;
+      lastComboIdRef.current = undefined;
       setHasStarted(false);
       setIsPaused(false);
       setElapsedSec(0);
+      setActiveCombo(null);
       returnFocusRef.current?.focus();
     };
-  }, [isOpen, returnFocusRef]);
+    // Intentionally reset only on modal open/close transitions.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, returnFocusRef, seedKey, clearComboTimer]);
 
-  // Timer tick only while actively running.
+  // Round countdown timer (1-second clock independent from rapid burst timeouts).
   useEffect(() => {
     if (!isOpen || phase !== "running") return;
     const timer = window.setInterval(() => {
       setElapsedSec((prev) => {
         const next = Math.min(durationSec, prev + 1);
         if (next >= durationSec) {
+          clearComboTimer();
           audioRef.current?.cancelSpeech();
           audioRef.current?.playRoundBell("end");
         }
@@ -98,36 +160,60 @@ export function ShadowBoxingModal({
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [isOpen, phase, durationSec]);
+  }, [isOpen, phase, durationSec, clearComboTimer]);
 
-  // Speak combo transitions cleanly when running with voice enabled.
+  // Drive dynamic rapid-fire combo burst loop while running.
+  // Switching level or callout style mid-round cleanly restarts burst pacing without resetting clock.
   useEffect(() => {
-    if (!isOpen || phase !== "running") return;
-    if (lastSpokenCueIndexRef.current === activeCue.index) return;
-    lastSpokenCueIndexRef.current = activeCue.index;
-
-    if (soundEnabled && speechSupported) {
-      const phrase =
-        lang === "hi"
-          ? activeCue.cue.shortSpokenHi
-          : activeCue.cue.shortSpokenEn;
-      audioRef.current?.speakCue(phrase, lang);
+    if (!isOpen || phase !== "running") {
+      clearComboTimer();
+      return;
     }
-  }, [isOpen, phase, activeCue.index, activeCue.cue, soundEnabled, speechSupported, lang]);
+    const shouldSpeak = soundEnabled && speechSupported;
+    triggerComboBurst(level, calloutStyle, lang, shouldSpeak);
+
+    return () => {
+      clearComboTimer();
+      audioRef.current?.cancelSpeech();
+    };
+  }, [
+    isOpen,
+    phase,
+    level,
+    calloutStyle,
+    lang,
+    soundEnabled,
+    speechSupported,
+    triggerComboBurst,
+    clearComboTimer,
+  ]);
 
   const handleSelectDuration = (next: RoundDurationSec): void => {
+    clearComboTimer();
     audioRef.current?.cancelSpeech();
-    lastSpokenCueIndexRef.current = -1;
+    lastComboIdRef.current = undefined;
     setDurationSec(next);
     setElapsedSec(0);
     setHasStarted(false);
     setIsPaused(false);
+    setActiveCombo(null);
+  };
+
+  const handleSelectLevel = (next: ShadowBoxingLevel): void => {
+    audioRef.current?.cancelSpeech();
+    lastComboIdRef.current = undefined;
+    setLevel(next);
+  };
+
+  const handleSelectCalloutStyle = (next: CalloutStyle): void => {
+    audioRef.current?.cancelSpeech();
+    setCalloutStyle(next);
   };
 
   const handleStartPause = (): void => {
     audioRef.current?.unlockAudio();
     if (phase === "idle" || phase === "finished") {
-      lastSpokenCueIndexRef.current = -1;
+      lastComboIdRef.current = undefined;
       setElapsedSec(0);
       setHasStarted(true);
       setIsPaused(false);
@@ -135,6 +221,7 @@ export function ShadowBoxingModal({
       return;
     }
     if (phase === "running") {
+      clearComboTimer();
       audioRef.current?.cancelSpeech();
       setIsPaused(true);
     } else {
@@ -143,11 +230,13 @@ export function ShadowBoxingModal({
   };
 
   const handleReset = (): void => {
+    clearComboTimer();
     audioRef.current?.cancelSpeech();
-    lastSpokenCueIndexRef.current = -1;
+    lastComboIdRef.current = undefined;
     setElapsedSec(0);
     setHasStarted(false);
     setIsPaused(false);
+    setActiveCombo(null);
   };
 
   const handleToggleSound = (): void => {
@@ -159,6 +248,7 @@ export function ShadowBoxingModal({
   };
 
   const handleClose = (): void => {
+    clearComboTimer();
     audioRef.current?.cancelSpeech();
     onClose();
   };
@@ -175,16 +265,16 @@ export function ShadowBoxingModal({
       }}
       className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-border-subtle bg-card p-0 text-main shadow-xl"
     >
-      <div className="space-y-4 p-4">
+      <div className="space-y-3.5 p-4">
         <div className="flex items-start justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <h1
               id="shadow-boxing-title"
               className="text-[18px] font-bold leading-[1.35] text-main"
             >
               {dict.shadowBoxing.title}
             </h1>
-            <p className="text-[13px] leading-[1.45] text-muted">
+            <p className="text-[12px] leading-[1.45] text-muted">
               {dict.shadowBoxing.standaloneNote}
             </p>
           </div>
@@ -192,12 +282,13 @@ export function ShadowBoxingModal({
             type="button"
             aria-label={dict.common.close}
             onClick={handleClose}
-            className="tap-target inline-flex shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface px-3 text-[14px] font-medium text-main transition-colors hover:bg-muted-surface"
+            className="tap-target inline-flex shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface px-3 text-[13px] font-medium text-main transition-colors hover:bg-muted-surface"
           >
             {dict.common.close}
           </button>
         </div>
 
+        {/* Round & Sound controls */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex rounded-xl border border-border-subtle bg-muted-surface p-0.5">
             {([120, 180] as const).map((sec) => {
@@ -208,7 +299,7 @@ export function ShadowBoxingModal({
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleSelectDuration(sec)}
-                  className={`min-h-[40px] rounded-lg px-3.5 py-1 text-[13px] font-semibold transition-colors ${
+                  className={`min-h-10 rounded-lg px-3 py-1 text-[13px] font-semibold transition-colors ${
                     active
                       ? "bg-card text-accent-soft-text shadow-xs"
                       : "text-muted hover:text-main"
@@ -234,31 +325,134 @@ export function ShadowBoxingModal({
           </button>
         </div>
 
+        {/* Level 1–5 Selector */}
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[12px]">
+            <span className="font-semibold text-main">
+              {dict.shadowBoxing.levelLabel} {level}:{" "}
+              <span className="text-accent-soft-text">
+                {dict.shadowBoxing.levelNames[level]}
+              </span>
+            </span>
+            <span className="text-muted">
+              {dict.shadowBoxing.levelHints[level]}
+            </span>
+          </div>
+          <div
+            role="group"
+            aria-label={dict.shadowBoxing.levelLabel}
+            className="grid grid-cols-5 gap-1.5"
+          >
+            {SHADOW_BOXING_LEVELS.map((lvl) => {
+              const active = level === lvl;
+              return (
+                <button
+                  key={lvl}
+                  type="button"
+                  aria-pressed={active}
+                  aria-label={`${dict.shadowBoxing.levelLabel} ${lvl}: ${dict.shadowBoxing.levelNames[lvl]}`}
+                  onClick={() => handleSelectLevel(lvl)}
+                  className={`tap-target rounded-xl border text-[15px] font-bold transition-colors ${
+                    active
+                      ? "border-accent bg-accent text-accent-on"
+                      : "border-border-subtle bg-surface text-main hover:bg-muted-surface"
+                  }`}
+                >
+                  {lvl}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Callout Style Toggle (Words vs 1-2-3 Numbers) */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[12px] font-semibold text-muted">
+            {dict.shadowBoxing.calloutLabel}
+          </span>
+          <div
+            role="group"
+            aria-label={dict.shadowBoxing.calloutLabel}
+            className="inline-flex rounded-xl border border-border-subtle bg-muted-surface p-0.5"
+          >
+            {(
+              [
+                { id: "words", label: dict.shadowBoxing.calloutWords },
+                { id: "numbers", label: dict.shadowBoxing.calloutNumbers },
+              ] as const
+            ).map((opt) => {
+              const active = calloutStyle === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => handleSelectCalloutStyle(opt.id)}
+                  className={`min-h-10 rounded-lg px-3 py-1 text-[13px] font-semibold transition-colors ${
+                    active
+                      ? "bg-card text-accent-soft-text shadow-xs"
+                      : "text-muted hover:text-main"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Active Combo Display */}
         <div
           aria-live="polite"
-          className="space-y-3 rounded-2xl border border-border-subtle bg-accent-soft px-4 py-7 text-center"
+          className="flex min-h-[158px] flex-col items-center justify-center gap-3 rounded-2xl border border-border-subtle bg-accent-soft px-3 py-5 text-center"
         >
-          <p className="text-[44px] font-bold leading-none tracking-tight text-accent-soft-text">
+          <p className="text-[40px] font-bold leading-none tracking-tight text-accent-soft-text">
             {formatClock(remainingSec)}
           </p>
-          <p className="text-[22px] font-bold leading-[1.35] text-main">
-            {phase === "idle"
-              ? dict.shadowBoxing.readyLabel
-              : phase === "finished"
-                ? dict.shadowBoxing.doneLabel
-                : activeCue.cue.label[lang]}
-          </p>
-          {phase === "running" && (
-            <p className="text-[13px] font-medium text-accent-soft-text">
-              {activeCue.cueRemainingSec}s
+
+          {phase === "idle" ? (
+            <p className="text-[18px] font-semibold leading-[1.4] text-main">
+              {dict.shadowBoxing.readyLabel}
             </p>
-          )}
+          ) : phase === "finished" ? (
+            <p className="text-[18px] font-semibold leading-[1.4] text-main">
+              {dict.shadowBoxing.doneLabel}
+            </p>
+          ) : activeCombo ? (
+            <div
+              key={pulseSeq}
+              className="flex flex-wrap items-center justify-center gap-1.5"
+            >
+              {activeCombo.steps.map((step, idx) => (
+                <span
+                  key={`${activeCombo.id}-${idx}`}
+                  className={`inline-flex items-center justify-center rounded-xl border px-2.5 py-1.5 font-bold leading-[1.3] ${
+                    calloutStyle === "numbers"
+                      ? "min-w-10 text-[18px]"
+                      : "text-[15px]"
+                  } ${
+                    step.isPunch
+                      ? "border-accent bg-card text-main shadow-xs"
+                      : "border-border-subtle bg-muted-surface text-accent-soft-text"
+                  }`}
+                >
+                  {formatStepChip(step, calloutStyle, lang)}
+                </span>
+              ))}
+            </div>
+          ) : null}
         </div>
+
+        {calloutStyle === "numbers" && (
+          <p className="text-center text-[11px] font-medium leading-[1.45] text-muted">
+            {dict.shadowBoxing.numberLegend}
+          </p>
+        )}
 
         {!speechSupported && (
           <p
             role="status"
-            className="rounded-xl bg-muted-surface px-3 py-2 text-center text-[13px] text-muted"
+            className="rounded-xl bg-muted-surface px-3 py-2 text-center text-[12px] text-muted"
           >
             {dict.shadowBoxing.ttsUnavailable}
           </p>

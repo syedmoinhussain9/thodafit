@@ -38,10 +38,12 @@ TodayPage [useLiveQuery: profile, todayLog, prevLog, custom*, preferences]
 ### Overlay: Shadow Boxing Modal (from `MoveCard`)
 ```text
 ShadowBoxingModal [props: isOpen, seedKey, lang, onClose; uses /src/lib/audioAdapter.ts]
-├── RoundSelector (2 min / 3 min)
-├── BigComboDisplay (high-contrast combo label + countdown + visual pulse)
+├── RoundSelector (2 min / 3 min) + Sound/Visual-Only Toggle
+├── LevelSelector (1–5: Beginner, Rhythm [default], Flow, Sharp, Fight Pace)
+├── CalloutToggle (Words | 1-2-3 coach numbers + compact key legend)
+├── BigComboChips (high-contrast ordered punch/defense chips + countdown)
 ├── TtsStatusNote (shown calmly if speechSynthesis unavailable/muted)
-└── Controls (Start/Pause, Sound/Visual-Only Toggle, Close; Escape key closes)
+└── Controls (Start/Pause, Reset, Close; Escape key closes)
 ```
 
 ### Tab 2: My Stuff (`/my-stuff`)

@@ -24,7 +24,7 @@ Most fitness apps target extreme aesthetics, overwhelm 9-to-5 workers with gram-
 - **Move Card:**
   - Generates 3–4 simple home exercises using the **70-30 Rule** (2–3 general basics + 1 sport-tagged exercise matching user equipment), deterministic by local `YYYY-MM-DD` so reloading the day never reshuffles the list. `floor_only` is always in the fallback pool. When `weight_plate` or `resistance_band` is selected, **1 wrestler drill** rotates into the daily 3–4 exercises (never crowding out basic movement). Uses plain-language descriptions.
   - **Low Battery Mode:** One tap swaps the workout for a 5–7 minute light stretching routine while silently preserving any already-checked normal exercise IDs.
-  - **Shadow Boxing Mode:** Standalone focused 2–3 minute round timer with synthesized bell and spoken/visual basic combos (*1-2, Jab-Cross, Duck, Uppercut*). Does not auto-check any exercise on `dailyLogs`.
+  - **Shadow Boxing Mode:** Standalone focused 2–3 minute round timer with synthesized bell, **Levels 1–5** (default `2: Rhythm`) calling real multi-punch boxing combinations (*1–6 numbering, Body, Slip/Duck/Roll/Feint/Step*) with level-scaled pacing (`~3.2s` → `~0.7s` base) and **`Words` vs `1-2-3`** coach callouts. Does not auto-check any exercise on `dailyLogs`.
   - **Auto Cool-Down:** Checking off the final exercise reveals 2 basic stretching yoga poses + a selectable **2–3 minute** quiet meditation timer.
 - **Eat Card (No-Scale Desi Food Log):**
   - Calm, non-alarming calorie and protein progress bar.

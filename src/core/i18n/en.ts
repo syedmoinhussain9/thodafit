@@ -107,6 +107,13 @@ export interface Dictionary {
     readonly visualOnly: string;
     readonly ttsUnavailable: string;
     readonly standaloneNote: string;
+    readonly levelLabel: string;
+    readonly calloutLabel: string;
+    readonly calloutWords: string;
+    readonly calloutNumbers: string;
+    readonly numberLegend: string;
+    readonly levelNames: Record<1 | 2 | 3 | 4 | 5, string>;
+    readonly levelHints: Record<1 | 2 | 3 | 4 | 5, string>;
   };
   readonly myStuff: {
     readonly guidesTab: string;
@@ -278,6 +285,25 @@ export const en: Dictionary = {
     visualOnly: "Visual & Bell",
     ttsUnavailable: "Voice unavailable — visual cues active.",
     standaloneNote: "Just for fun & stamina. Doesn't tick off your checklist.",
+    levelLabel: "Level",
+    calloutLabel: "Callouts",
+    calloutWords: "Words",
+    calloutNumbers: "1-2-3",
+    numberLegend: "1 Jab · 2 Cross · 3 L-Hook · 4 R-Hook · 5 L-Upper · 6 R-Upper",
+    levelNames: {
+      1: "Beginner",
+      2: "Rhythm",
+      3: "Flow",
+      4: "Sharp",
+      5: "Fight Pace",
+    },
+    levelHints: {
+      1: "Calm singles & 2-punch basics",
+      2: "Steady 2–3 punch combos",
+      3: "3–4 punch double-jab flow",
+      4: "4–5 punch angles & level changes",
+      5: "Fast 3–6 punch bursts & triple jabs",
+    },
   },
   myStuff: {
     guidesTab: "Khel Ki Pathshala",

@@ -4,11 +4,16 @@ interface AudioContextConstructor {
   new (): AudioContext;
 }
 
+export interface SpeakOptions {
+  readonly rate?: number;
+  readonly onEnd?: () => void;
+}
+
 export interface AudioAdapter {
   readonly isSpeechSupported: boolean;
   readonly unlockAudio: () => void;
   readonly playRoundBell: (kind?: "start" | "end" | "chime") => void;
-  readonly speakCue: (text: string, lang: Language) => void;
+  readonly speakCue: (text: string, lang: Language, options?: SpeakOptions) => void;
   readonly cancelSpeech: () => void;
   readonly dispose: () => void;
 }
@@ -142,7 +147,11 @@ export function createAudioAdapter(): AudioAdapter {
     }
   };
 
-  const speakCue = (text: string, lang: Language): void => {
+  const speakCue = (
+    text: string,
+    lang: Language,
+    options?: SpeakOptions
+  ): void => {
     if (disposed || !isSpeechSynthesisAvailable() || text.trim().length === 0) {
       return;
     }
@@ -150,10 +159,16 @@ export function createAudioAdapter(): AudioAdapter {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = lang === "hi" ? "hi-IN" : "en-IN";
-      utterance.rate = 0.98;
+      const rawRate = options?.rate ?? 1;
+      utterance.rate = Math.min(1.6, Math.max(0.8, Number.isFinite(rawRate) ? rawRate : 1));
       const voice = pickVoice(lang);
       if (voice) {
         utterance.voice = voice;
+      }
+      if (options?.onEnd) {
+        const callback = options.onEnd;
+        utterance.onend = () => callback();
+        utterance.onerror = () => callback();
       }
       window.speechSynthesis.speak(utterance);
     } catch {

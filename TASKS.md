@@ -49,6 +49,7 @@
 - [x] Resolve `RootLayout` React 19 script warning (`next/script` `strategy="beforeInteractive"`) and verify zero `reading 'PPR'` / `PersistentHeader` errors on clean `.next` + fresh headless Chromium (`dev` and `prod` redirect `/` → `/onboarding` cleanly with pre-paint `athletics` theme).
 - [x] Add sticky pure-props `AppHeader.tsx` (`ThodaFit` brand mark + `0.1% better` / `0.1% बेहतर` pill, non-link on `/onboarding`, link to `/` on main tabs), quiet scrollable `AppFooter.tsx` (`v0.1.0` local-only note), trimmed `ThemeMotif` height (`h-7`), `scroll-padding-top`, and bilingual `i18n` keys.
 - [x] Add orthogonal Light/Dark mode (`data-mode="light" | "dark"`, optional `preferences.colorMode`, pre-paint `themeCache` + `prefers-color-scheme` fallback, Sun/Moon toggle in `AppHeader`, calm dark palettes across all 5 themes), MuTimer-style `AppFooter` (`© 2026 S. M. Hussain`, native `<dialog>` Privacy Policy, Share App fallback, public GitHub link), and fix `Badminton` pill wrap in `KhelKiPathshala.tsx` (`grid-cols-2` + `whitespace-nowrap`).
+- [x] Upgrade Shadow Boxing to Levels 1–5 with real multi-punch combinations (`1–6`, Body, Slip/Duck/Roll/Feint), no-immediate-repeat bursts, level-scaled intervals (`3.2s` → `0.68s` base) & TTS rates (`0.95` → `1.45`), `Words` vs `1-2-3` coach callouts, bold punch chips, mid-round switching, and compact legend.
 
 ## Hat 4 — Harden (`hat-4-harden`: QA, Offline & Security Hardening)
 - [ ] Write and pass Vitest unit & integration tests for all `/src/core/engines`, `Dexie.js` daily log isolation, and backup round-trips.
