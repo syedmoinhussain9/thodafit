@@ -80,4 +80,9 @@
 - **Decision:** Use the native HTML `<dialog>` element opened via `showModal()` (with `overscroll-behavior: contain` on `dialog:modal` and `dialog::backdrop`, explicit `onCancel` sync, and focus return fallback) for `ShadowBoxingModal`. Add a compact `Popular / Veg / Sweets / All` filter + bilingual search input inside `EatCard` (custom Layer 2 foods always surface in `Popular`).
 - **Consequences:** Built-in top-layer modal semantics and inert background with minimal JS, and effortless 1-tap logging on compact mobile screens.
 
+## ADR-017: In-Page Backup Confirmation, Draft Protection & Deferred ObjectURL Revoke
+- **Context:** `window.confirm`/`window.alert` clash with ThodaFit's calm register UX, reactive `useLiveQuery` re-renders must not overwrite in-progress metric form edits, and synchronous `URL.revokeObjectURL()` can cancel JSON downloads on mobile Safari.
+- **Decision:** Use an in-page two-step confirmation panel inside `DataBackupCard.tsx`, reset `IdentityCard` / `MetricsEditorCard` via an `importVersion` key incremented only on successful backup restore (lazy `useState` init prevents clobbering during normal theme/gear edits), and defer `URL.revokeObjectURL()` by 1000 ms in `src/lib/backup.ts`.
+- **Consequences:** Zero native browser alert/confirm dialogs, rock-solid form editing alongside live Dexie queries, and reliable offline backup downloads across mobile browsers.
+
 ---

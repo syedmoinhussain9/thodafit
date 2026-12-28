@@ -1,32 +1,129 @@
+"use client";
+
+import { useLiveQuery } from "dexie-react-hooks";
+import { useState } from "react";
 import { ThemeMotif } from "@/components/layout/ThemeMotif";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import { DataBackupCard } from "@/components/profile/DataBackupCard";
+import { IdentityCard } from "@/components/profile/IdentityCard";
+import { MetricsEditorCard } from "@/components/profile/MetricsEditorCard";
+import { PreferencesEditorCard } from "@/components/profile/PreferencesEditorCard";
+import { en } from "@/core/i18n/en";
+import { hi } from "@/core/i18n/hi";
+import type { BackupV1 } from "@/core/types/models";
+import {
+  exportBackupV1,
+  importBackupV1,
+  triggerBackupDownload,
+} from "@/lib/backup";
+import { formatLocalDateKey } from "@/lib/date";
+import { db, saveProfile } from "@/lib/db";
 
 export default function ProfilePage() {
+  const [writeError, setWriteError] = useState<string | null>(null);
+  const [importVersion, setImportVersion] = useState(0);
+  const profile = useLiveQuery(() => db.profile.get("user"), []);
+
+  if (!profile) {
+    return <PageSkeleton />;
+  }
+
+  const dict = profile.lang === "hi" ? hi : en;
+
+  const runWrite = async (action: () => Promise<unknown>): Promise<void> => {
+    try {
+      setWriteError(null);
+      await action();
+    } catch {
+      setWriteError(dict.errors.storageUnavailableBody);
+    }
+  };
+
+  const handleExport = async (): Promise<void> => {
+    const backup = await exportBackupV1();
+    triggerBackupDownload(backup, formatLocalDateKey());
+  };
+
+  const handleConfirmImport = async (backup: BackupV1): Promise<void> => {
+    await importBackupV1(backup);
+    setImportVersion((prev) => prev + 1);
+  };
+
   return (
     <section className="space-y-4">
-      <article className="overflow-hidden rounded-2xl border border-border-subtle bg-card">
+      <header className="overflow-hidden rounded-2xl border border-border-subtle bg-card">
         <ThemeMotif />
-        <div className="space-y-2 p-4">
-          <p className="inline-flex rounded-full bg-accent-soft px-3 py-1 text-[13px] font-medium leading-[1.4] text-accent-soft-text">
-            Profile · प्रोफ़ाइल
-          </p>
+        <div className="space-y-1 p-4">
           <h1 className="text-[20px] font-bold leading-[1.4] text-main">
-            ThodaFit — 0.1% better every day
+            {dict.nav.profile}
           </h1>
-          <p className="text-[14px] font-medium leading-[1.5] text-muted">
-            थोड़ा फिट — रोज़ बस 0.1% बेहतर
-          </p>
+          <p className="text-[13px] text-muted">{dict.app.offlineNote}</p>
         </div>
-      </article>
+      </header>
 
-      <article className="rounded-2xl border border-border-subtle bg-card p-4">
-        <h2 className="text-[16px] font-semibold leading-[1.45] text-main">
-          Preferences &amp; Data Ownership
-        </h2>
-        <p className="mt-1.5 text-[15px] leading-[1.55] text-muted">
-          Local avatars, honest metrics, equipment, sport themes, and offline
-          JSON backup live here.
+      {writeError && (
+        <p
+          role="status"
+          className="rounded-xl border border-border-subtle bg-muted-surface px-3.5 py-2.5 text-[13px] text-main"
+        >
+          {writeError}
         </p>
-      </article>
+      )}
+
+      <IdentityCard
+        key={`identity-${importVersion}`}
+        initialName={profile.name}
+        avatarId={profile.avatarId}
+        lang={profile.lang}
+        dict={dict}
+        onSaveName={(name) => {
+          void runWrite(() => saveProfile({ ...profile, name }));
+        }}
+        onSelectAvatar={(avatarId) => {
+          void runWrite(() => saveProfile({ ...profile, avatarId }));
+        }}
+        onToggleLang={(lang) => {
+          void runWrite(() => saveProfile({ ...profile, lang }));
+        }}
+      />
+
+      <MetricsEditorCard
+        key={`metrics-${importVersion}`}
+        profile={profile}
+        dict={dict}
+        onSaveMetrics={(patch) => {
+          void runWrite(() => saveProfile({ ...profile, ...patch }));
+        }}
+      />
+
+      <PreferencesEditorCard
+        profile={profile}
+        dict={dict}
+        lang={profile.lang}
+        onUpdateDiet={(diet) => {
+          void runWrite(() => saveProfile({ ...profile, diet }));
+        }}
+        onUpdateWeeklyDays={(weeklyDays) => {
+          void runWrite(() => saveProfile({ ...profile, weeklyDays }));
+        }}
+        onToggleEquipment={(eqId) => {
+          const exists = profile.equipmentIds.includes(eqId);
+          const equipmentIds = exists
+            ? profile.equipmentIds.filter((item) => item !== eqId)
+            : [...profile.equipmentIds, eqId];
+          void runWrite(() => saveProfile({ ...profile, equipmentIds }));
+        }}
+        onUpdateTheme={(sportTheme) => {
+          void runWrite(() => saveProfile({ ...profile, sportTheme }));
+        }}
+      />
+
+      <DataBackupCard
+        dict={dict}
+        lang={profile.lang}
+        onExport={handleExport}
+        onConfirmImport={handleConfirmImport}
+      />
     </section>
   );
 }

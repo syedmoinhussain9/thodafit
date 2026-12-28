@@ -40,9 +40,9 @@
 - [x] Wire `src/app/page.tsx` via `useLiveQuery` with midnight `todayKey` refresh on `visibilitychange`/focus.
 
 ### Phase 4: Tab 2 (`My Stuff`) & Tab 3 (`Profile`)
-- [ ] Build `Khel Ki Pathshala` 1-minute sport guide reader inside `/my-stuff` (4 decoupled starter guides: `tennis`, `badminton`, `cricket`, `boxing` in EN/HI).
-- [ ] Build Layer 2 customizer forms in `/my-stuff` (custom foods, custom exercises, custom messages, plus **hide and unhide/restore** toggles for Layer 1 defaults).
-- [ ] Build `/profile` (5 local SVG avatars, editable BMI/BMR/diet/activity/equipment/sport theme, JSON Export/Import buttons — zero empty Phase 2 Drive placeholder).
+- [x] Build `Khel Ki Pathshala` 1-minute sport guide reader inside `/my-stuff` (4 decoupled starter guides: `tennis`, `badminton`, `cricket`, `boxing` in EN/HI).
+- [x] Build Layer 2 customizer forms in `/my-stuff` (`CustomFoodsSection`, `CustomExercisesSection`, `CustomMessagesSection`, plus **hide, unhide, and restore-all** toggles for Layer 1 defaults).
+- [x] Build `/profile` (`IdentityCard` with 5 SVG avatars + `EN/हिं`, `MetricsEditorCard` with `cm`/`ft-in` & non-clobbering draft state, `PreferencesEditorCard` with live 5-theme switching, `DataBackupCard` with Export/Import + in-page two-step restore confirmation — zero empty Phase 2 Drive placeholder).
 
 ## Hat 4 — Harden (`hat-4-harden`: QA, Offline & Security Hardening)
 - [ ] Write and pass Vitest unit & integration tests for all `/src/core/engines`, `Dexie.js` daily log isolation, and backup round-trips.

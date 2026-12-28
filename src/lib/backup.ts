@@ -408,6 +408,8 @@ export function triggerBackupDownload(backup: BackupV1, todayKey: string): void 
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = `thodafit-backup-v1-${todayKey}.json`;
+  document.body.appendChild(anchor);
   anchor.click();
-  URL.revokeObjectURL(url);
+  document.body.removeChild(anchor);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

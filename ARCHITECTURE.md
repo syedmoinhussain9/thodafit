@@ -47,15 +47,15 @@
 │   │   │   ├── NaturalSwapCard.tsx
 │   │   │   └── WalkAndSleepCard.tsx
 │   │   ├── my-stuff/
-│   │   │   ├── SportGuideReader.tsx
-│   │   │   ├── CustomFoodSection.tsx
-│   │   │   ├── CustomExerciseSection.tsx
-│   │   │   └── CustomMessageSection.tsx
+│   │   │   ├── KhelKiPathshala.tsx        # 4 decoupled starter sport guides (EN/HI)
+│   │   │   ├── CustomFoodsSection.tsx     # Add/delete custom foods + hide/unhide/restore defaults
+│   │   │   ├── CustomExercisesSection.tsx # Add/delete custom exercises + hide/unhide/restore defaults
+│   │   │   └── CustomMessagesSection.tsx  # Add/delete custom chill lines + hide/unhide/restore defaults
 │   │   ├── profile/
-│   │   │   ├── AvatarPicker.tsx
-│   │   │   ├── HonestMetricsForm.tsx
-│   │   │   ├── PreferencesForm.tsx
-│   │   │   └── DataBackupCard.tsx
+│   │   │   ├── IdentityCard.tsx           # Name, 5 local SVG avatars, EN/HI toggle
+│   │   │   ├── MetricsEditorCard.tsx      # cm/ft-in, kg, age, sex + live maintenance preview
+│   │   │   ├── PreferencesEditorCard.tsx  # Diet, weeklyDays brackets, gear, 5 live themes
+│   │   │   └── DataBackupCard.tsx         # Export JSON + Import with in-page 2-step confirmation
 │   │   └── ui/
 │   │       ├── Button.tsx        # Min 44px tap target, semantic tokens, focus-visible ring
 │   │       ├── Card.tsx          # Tactile notebook surface with subtle border
