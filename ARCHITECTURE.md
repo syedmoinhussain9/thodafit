@@ -27,9 +27,15 @@
 │   │   │   ├── AppShell.tsx      # Max-w-md centered container, Dexie hydration gate, BottomNav visibility
 │   │   │   ├── BottomNav.tsx     # Persistent 64px 3-tab nav with safe-area-inset-bottom
 │   │   │   ├── ErrorFallback.tsx # Calm neutral error/IndexedDB-unavailable recovery card
+│   │   │   ├── PageSkeleton.tsx  # Neutral async Dexie hydration skeleton (prevents route flash)
 │   │   │   └── ThemeMotif.tsx    # Lightweight inline SVG/CSS motif accents per theme
 │   │   ├── avatars/
 │   │   │   └── AvatarIcon.tsx    # 5 inline local SVG avatars (no raster images)
+│   │   ├── onboarding/
+│   │   │   ├── StepMetrics.tsx      # Step 1: name, sex, age, weight kg, cm/ft-in toggle
+│   │   │   ├── StepDietActivity.tsx # Step 2: veg/non-veg, weeklyDays brackets, live preview
+│   │   │   ├── StepEquipment.tsx    # Step 3: 6 equipment multi-select cards
+│   │   │   └── StepTheme.tsx        # Step 4: 5 live sport themes + avatar picker
 │   │   ├── today/
 │   │   │   ├── TopBar.tsx
 │   │   │   ├── ChillMessageBanner.tsx

@@ -2,18 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { en } from "@/core/i18n/en";
+import { hi } from "@/core/i18n/hi";
+import type { Language } from "@/core/types/models";
 
 interface NavItem {
   readonly href: "/" | "/my-stuff" | "/profile";
-  readonly labelEn: string;
-  readonly labelHi: string;
+  readonly key: "today" | "myStuff" | "profile";
   readonly icon: "today" | "stuff" | "profile";
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { href: "/", labelEn: "Today", labelHi: "आज", icon: "today" },
-  { href: "/my-stuff", labelEn: "My Stuff", labelHi: "मेरा सामान", icon: "stuff" },
-  { href: "/profile", labelEn: "Profile", labelHi: "प्रोफ़ाइल", icon: "profile" },
+  { href: "/", key: "today", icon: "today" },
+  { href: "/my-stuff", key: "myStuff", icon: "stuff" },
+  { href: "/profile", key: "profile", icon: "profile" },
 ];
 
 function NavIcon({ icon, active }: { icon: NavItem["icon"]; active: boolean }) {
@@ -73,8 +75,13 @@ function NavIcon({ icon, active }: { icon: NavItem["icon"]; active: boolean }) {
   );
 }
 
-export function BottomNav() {
+interface BottomNavProps {
+  readonly lang: Language;
+}
+
+export function BottomNav({ lang }: BottomNavProps) {
   const pathname = usePathname();
+  const dict = lang === "hi" ? hi : en;
 
   return (
     <nav
@@ -109,8 +116,8 @@ export function BottomNav() {
                   />
                 )}
                 <NavIcon icon={item.icon} active={isActive} />
-                <span className="text-[12px] leading-[1.35]">
-                  {item.labelEn}
+                <span className="text-[12px] leading-[1.4]">
+                  {dict.nav[item.key]}
                 </span>
               </Link>
             </li>

@@ -9,7 +9,7 @@
 - [x] Implement the complete 5 `data-theme` CSS variable palettes (`default`, `army`, `badminton`, `cricket`, `athletics` with `#B85A3A` + `--accent-soft-text`) and lightweight inline vector `ThemeMotif.tsx` in `globals.css` with zero warning-red tokens.
 - [x] Build `AppShell.tsx` (pre-paint `themeCache.ts` `<head>` script), `BottomNav.tsx` (`100dvh`, `safe-area-inset-bottom`, `scroll-padding-bottom`, `>= 44px` targets), and honest minimal Phase-0 shells for `/`, `/onboarding`, `/my-stuff`, and `/profile`.
 - [ ] Configure Vitest & Playwright configs (moved to Phase 1 / Hat 4 with test dependencies).
-- [ ] Add async Dexie hydration skeleton + `ErrorFallback.tsx` (wired in Phase 1/2 once `ThodaFitDB` exists) and `AvatarIcon.tsx` (5 local SVGs, wired in Phase 3/4).
+- [x] Add async Dexie hydration skeleton + `ErrorFallback.tsx` (completed in Phase 2) and `AvatarIcon.tsx` (5 local SVGs, completed in Phase 2).
 
 ### Phase 1: Runnable Core (`/src/core` + `Dexie.js`)
 - [x] Configure Vitest (`vitest.config.ts`) and `fake-indexeddb` with `npm run test` / `npm run test:watch`.
@@ -25,8 +25,9 @@
 - [x] Write and pass Vitest unit & integration test suites (`tests/unit/*`, `tests/integration/*` — 9 files, 33 tests passing).
 
 ### Phase 2: Honest Onboarding Flow (`/onboarding`)
-- [ ] Build 4-step onboarding wizard (BMI/BMR with `cm`/`ft-in` toggle, `kg`, `age` 13–100, honest disclaimer → Veg/Non-Veg & `weeklyDays` brackets → Equipment picker → 5-theme live preview).
-- [ ] Wire auto-redirect from `/` to `/onboarding` when `profile` is empty, and back to `/` on save.
+- [x] Build 4-step modular onboarding wizard (`StepMetrics` with `cm`/`ft-in` toggle, `kg`, `age` 13–100, honest disclaimer → `StepDietActivity` Veg/Non-Veg & `weeklyDays` brackets + live maintenance preview → `StepEquipment` picker → `StepTheme` 5-theme live preview + 5 local SVG avatars + `EN / हिं` toggle).
+- [x] Wire Dexie hydration gate in `AppShell.tsx` (`PageSkeleton` while pending, `ErrorFallback` on storage error, auto-redirect `/` → `/onboarding` when empty and `/onboarding` → `/` once saved, `BottomNav` hidden on `/onboarding`, `themeCache` synced on save).
+- [x] Update `/` to an honest Phase-2 ready state (greeting, saved name, avatar, active theme, calculated BMI/BMR/maintenance calorie & protein readout, `EN / हिं` badge).
 
 ### Phase 3: Tab 1 — Today Register (`/`, Today-Only)
 - [ ] Build `TopBar` (local SVG avatar, greeting, `EN / हिं` toggle, sticky `profile.isSickMode` toggle hiding `MoveCard` only).
