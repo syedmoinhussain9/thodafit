@@ -30,12 +30,14 @@
 - [x] Update `/` to an honest Phase-2 ready state (greeting, saved name, avatar, active theme, calculated BMI/BMR/maintenance calorie & protein readout, `EN / हिं` badge).
 
 ### Phase 3: Tab 1 — Today Register (`/`, Today-Only)
-- [ ] Build `TopBar` (local SVG avatar, greeting, `EN / हिं` toggle, sticky `profile.isSickMode` toggle hiding `MoveCard` only).
-- [ ] Build `ChillMessageBanner` wired to triggers (`sweets`, `long_sleep >= 8 hrs`, `return_gap >= 3` calendar days and never on first visit, `low_battery`, `sick_mode`, `natural_swap`, `workout_complete`, `walk_logged`, `greeting`, `sport_fact`).
-- [ ] Build `MoveCard` (70-30 checklist, `LowBatteryToggle` preserving checked normal IDs silently, auto-expanding `YogaCoolDownCard` + selectable `2–3 min` meditation timer).
-- [ ] Build `/src/lib/audioAdapter.ts` (Web Speech API + Web Audio API bell) and standalone `ShadowBoxingModal` (no auto-checked exercise).
-- [ ] Build `EatCard` (calm macro bar, one-tap desi food chips, sweets celebration trigger, inline proportional `NaturalSwapCard` for supplements, safe fallback for hidden/deleted historical food IDs).
-- [ ] Build `WalkAndSleepCard` (manual duration `1–300 min` + 3 pace pills, `4–12 hr` sleep slider).
+- [x] Build `TopBar` (local SVG avatar linking to `/profile`, greeting, `EN / हिं` toggle persisted to Dexie, sticky `profile.isSickMode` toggle hiding `MoveCard` only).
+- [x] Build `ChillMessageBanner` wired to `selectChillMessage` precedence (`sick_mode`, `sweets`, `natural_swap`, `workout_complete`, `low_battery`, `long_sleep >= 8 hrs`, `walk_logged`, `return_gap >= 3` calendar days and never on first visit, `greeting`, `sport_fact`).
+- [x] Build `SickRestCard` (calm rest card + `"I'm feeling better"` toggle while keeping `EatCard` and `WalkAndSleepCard` visible).
+- [x] Build `MoveCard` (deterministic 70-30 checklist, `LowBatteryToggle` preserving checked normal IDs silently, auto-expanding `YogaCoolDownCard` + selectable `2–3 min` meditation timer with chime).
+- [x] Build `/src/lib/audioAdapter.ts` (Web Speech API + Web Audio API synthesized round bell, graceful missing-API fallback + unit test) and standalone native `<dialog>` `ShadowBoxingModal` (no auto-checked exercise, `Escape` + focus restore, audio/speech cleanup).
+- [x] Build `EatCard` (calm macro bars with neutral `--progress-over`, compact `Popular/Veg/Sweets/All` chip filter + search for 45 foods, immutable `FoodEntry.snapshot` logging, sweets celebration trigger, inline proportional `NaturalSwapCard` for supplements, historical display fallback).
+- [x] Build `WalkAndSleepCard` (manual duration `1–300 min` + 3 pace pills, `4–12 hr` sleep slider with `long_sleep` trigger).
+- [x] Wire `src/app/page.tsx` via `useLiveQuery` with midnight `todayKey` refresh on `visibilitychange`/focus.
 
 ### Phase 4: Tab 2 (`My Stuff`) & Tab 3 (`Profile`)
 - [ ] Build `Khel Ki Pathshala` 1-minute sport guide reader inside `/my-stuff` (4 decoupled starter guides: `tennis`, `badminton`, `cricket`, `boxing` in EN/HI).

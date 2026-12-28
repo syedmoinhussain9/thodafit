@@ -87,6 +87,7 @@
 │       └── themeCache.ts         # Non-authoritative localStorage mirror for pre-paint theme/lang only
 ├── tests/
 │   ├── unit/                     # Vitest tests for /src/core/engines, catalogs & purity guard
+│   │   ├── audioAdapter.test.ts
 │   │   ├── bmiBmr.test.ts
 │   │   ├── chartGenerator.test.ts
 │   │   ├── naturalSwap.test.ts

@@ -75,4 +75,9 @@
 - **Decision:** Place UUID generation in `src/lib/id.ts` (`crypto.randomUUID()` with safe fallback), run Vitest via `vitest.config.ts` with `@/` alias, and enforce inline TypeScript type narrowing inside `src/lib/backup.ts` (zero `any` or unchecked casts). Note: Vitest v5 prints a harmless notice about ESM syntax in `vitest.config.ts` under CJS package type; kept as `.ts` for simplicity.
 - **Consequences:** All 9 test files (33 tests) pass in ~550 ms, `src/core` remains 100% pure and verified by `corePurity.test.ts`, and production build stays clean.
 
+## ADR-016: Native `<dialog>` for `ShadowBoxingModal` & Compact `EatCard` Chip Filter
+- **Context:** Building a custom accessible focus trap and Escape/backdrop handler in React is brittle, and showing all 45 desi foods as raw chips creates a tall wall on `360px` phones.
+- **Decision:** Use the native HTML `<dialog>` element opened via `showModal()` (with `overscroll-behavior: contain` on `dialog:modal` and `dialog::backdrop`, explicit `onCancel` sync, and focus return fallback) for `ShadowBoxingModal`. Add a compact `Popular / Veg / Sweets / All` filter + bilingual search input inside `EatCard` (custom Layer 2 foods always surface in `Popular`).
+- **Consequences:** Built-in top-layer modal semantics and inert background with minimal JS, and effortless 1-tap logging on compact mobile screens.
+
 ---
