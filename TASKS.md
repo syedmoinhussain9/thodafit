@@ -64,9 +64,12 @@
 - [x] Add **License** and **Contributing** sections to `README.md` and sync `DECISIONS.md` (ADR-024), `UI_SPEC.md`, and `TASKS.md`.
 
 ## Hat 5 — Ship (`hat-5-ship`: Production Build & Vercel Release)
-- [ ] Verify `next.config.ts` security headers, `/sw.js` cache headers, and self-hosted font precaching.
-- [ ] Run `npm run build` with zero warnings or errors and verify local production server.
-- [ ] Deploy to Vercel Hobby tier and verify standalone PWA install on mobile Chrome/Safari.
+- [x] Verify `package.json` (`"version": "0.1.0"`, `"license": "PolyForm-Noncommercial-1.0.0"`, `--webpack` build scripts), `next.config.ts` security & `/sw.js` headers, `src/app/manifest.ts`, `public/icons/*`, zero required environment variables, and clean `.gitignore` / zero debug logs / zero tracked build artifacts.
+- [x] Confirm `LICENSE` (verbatim PolyForm Noncommercial 1.0.0) and `NOTICE` are untouched and intact.
+- [x] Run clean-slate release verification after clearing `.next` and local `public/sw.js*`: `npm run typecheck`, `npm run test`, `npm run build`, and `npm run test:e2e` all green with zero errors.
+- [x] Sync release documentation (`README.md`, `API_&_DEPLOYMENT.md`, `TASKS.md`).
+- [ ] *(Manual post-push)* Push `main` to `syedmoinhussain9/thodafit`, import/deploy on Vercel (Next.js preset, zero env vars), and run `curl -I` checks for `/` and `/sw.js`.
+- [ ] *(Manual post-push)* Verify real-phone HTTPS standalone install + Airplane Mode cold launch across `/`, `/my-stuff`, and `/profile`.
 
 ## Post-MVP (Deferred — Strictly Outside MVP)
 - [ ] Add optional Google Drive `appDataFolder` BYOC sync adapter (`driveSyncAdapter.ts`) in Profile.
