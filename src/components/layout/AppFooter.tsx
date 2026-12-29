@@ -9,8 +9,7 @@ interface AppFooterProps {
   readonly lang: Language;
 }
 
-// Swap to https://github.com/syedmoinhussain9/thodafit once the repository is made public.
-const GITHUB_URL = "https://github.com/syedmoinhussain9";
+const GITHUB_URL = "https://github.com/syedmoinhussain9/thodafit";
 
 export function AppFooter({ lang }: AppFooterProps) {
   const dict = lang === "hi" ? hi : en;

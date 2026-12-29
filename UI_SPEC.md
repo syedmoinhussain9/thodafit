@@ -2,7 +2,7 @@
 
 ## 1. Route Inventory & Persistent Chrome
 - **Persistent Top Header (`AppHeader`):** Slim sticky `48px` bar (`safe-area-inset-top`) rendered on all routes with inline SVG mark + `ThodaFit` wordmark (`<Link href="/">` on main tabs; non-link header on `/onboarding`), compact bilingual pill (`0.1% better` / `0.1% बेहतर`, hidden below `640px`), and Sun/Moon Light/Dark mode toggle (`data-mode="light" | "dark"`, `>= 44px`).
-- **MuTimer-Style Footer (`AppFooter`):** Two-line non-sticky centered footer (`© 2026 S. M. Hussain. Designed for everyday consistency. Completely free & offline-first.`) with inline `Privacy Policy` (native `<dialog>` modal), `Share App` (Web Share → Clipboard → manual hint), and public `GitHub` profile link, clearing `BottomNav` cleanly.
+- **MuTimer-Style Footer (`AppFooter`):** Two-line non-sticky centered footer (`© 2026 S. M. Hussain. Designed for everyday consistency. Free for personal use · Source available.` / conversational HI equivalent) with inline `Privacy Policy` (native `<dialog>` modal), `Share App` (Web Share → Clipboard → manual hint), and direct `GitHub` repo link (`https://github.com/syedmoinhussain9/thodafit`), clearing `BottomNav` cleanly.
 
 | Route | Purpose | Access Rule | BottomNav |
 | :--- | :--- | :--- | :---: |

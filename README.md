@@ -38,5 +38,20 @@ npm run build
 # Start production server locally
 npm run start
 ```
+
+## License
+
+`ThodaFit` (web PWA) is licensed under the **PolyForm Noncommercial License 1.0.0** (`SPDX: PolyForm-Noncommercial-1.0.0`). See [LICENSE](LICENSE) for the full, unmodified license text.
+
+```text
+Required Notice: Copyright (c) 2026 S. M. Hussain (https://github.com/syedmoinhussain9/thodafit)
+```
+
+In plain English: ThodaFit is **source available** and free to use, study, and share for **personal, educational, and noncommercial purposes**. Commercial use, paid hosting, or resale by third parties is not permitted without prior written permission from the author.
+
+## Contributing
+
+Bug reports, ideas, and pull requests that help improve the free web app are welcome! By submitting a contribution, you agree that it is provided under the same **PolyForm Noncommercial License 1.0.0** terms.
+
 ---
 

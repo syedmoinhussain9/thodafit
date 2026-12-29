@@ -162,7 +162,7 @@ export const en: Dictionary = {
     switchToDark: "Switch to dark mode",
     switchToLight: "Switch to light mode",
     footerCopyright:
-      "© 2026 S. M. Hussain. Designed for everyday consistency. Completely free & offline-first.",
+      "© 2026 S. M. Hussain. Designed for everyday consistency. Free for personal use · Source available.",
     privacyLink: "Privacy Policy",
     shareLink: "Share App",
     githubLink: "GitHub",

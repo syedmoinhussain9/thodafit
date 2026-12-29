@@ -58,6 +58,11 @@
 - [x] Execute full `TEST_PLAN.md` via Playwright against production build on port `3001` (`4/4` specs passing: security & `/sw.js` headers, cold-offline launch across `/`, `/my-stuff`, `/profile`, precached `/onboarding` & `.woff2` fonts, core flows + `360px` EN/HI overflow + dark mode + XSS escaping + `snapshot` survival + backup Export/Import, and `ShadowBoxingModal` audio fallback + `Escape`/focus restore).
 - [x] Verify `npm run typecheck`, `npm run test`, `npm run build`, and `npm run test:e2e` pass with zero errors.
 
+## Maintenance Sprint — 2026-12-29
+- [x] Replace `LICENSE` with verbatim unmodified PolyForm Noncommercial License 1.0.0 (`SPDX: PolyForm-Noncommercial-1.0.0`), add root `NOTICE` file with `Required Notice:` line, and set `"license": "PolyForm-Noncommercial-1.0.0"` in `package.json`.
+- [x] Update `AppFooter.tsx` GitHub URL directly to `https://github.com/syedmoinhussain9/thodafit` (removing private-repo swap comment) and update EN/HI `footerCopyright` copy in `src/core/i18n/{en,hi}.ts` to accurate "free for personal use · source available" wording (keeping `AppFooter.tsx` pure props only).
+- [x] Add **License** and **Contributing** sections to `README.md` and sync `DECISIONS.md` (ADR-024), `UI_SPEC.md`, and `TASKS.md`.
+
 ## Hat 5 — Ship (`hat-5-ship`: Production Build & Vercel Release)
 - [ ] Verify `next.config.ts` security headers, `/sw.js` cache headers, and self-hosted font precaching.
 - [ ] Run `npm run build` with zero warnings or errors and verify local production server.

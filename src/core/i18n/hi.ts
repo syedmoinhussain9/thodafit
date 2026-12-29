@@ -9,7 +9,7 @@ export const hi: Dictionary = {
     switchToDark: "डार्क मोड चालू करो",
     switchToLight: "लाइट मोड चालू करो",
     footerCopyright:
-      "© 2026 S. M. Hussain. रोज़ की सादगी के लिए बनाया गया। बिल्कुल फ़्री और पूरी तरह ऑफ़लाइन।",
+      "© 2026 S. M. Hussain. रोज़ की सादगी के लिए बनाया गया। पर्सनल इस्तेमाल के लिए फ़्री · सोर्स कोड उपलब्ध।",
     privacyLink: "प्राइवेसी पॉलिसी",
     shareLink: "शेयर करो",
     githubLink: "GitHub",
