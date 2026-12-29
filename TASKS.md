@@ -68,8 +68,8 @@
 - [x] Confirm `LICENSE` (verbatim PolyForm Noncommercial 1.0.0) and `NOTICE` are untouched and intact.
 - [x] Run clean-slate release verification after clearing `.next` and local `public/sw.js*`: `npm run typecheck`, `npm run test`, `npm run build`, and `npm run test:e2e` all green with zero errors.
 - [x] Sync release documentation (`README.md`, `API_&_DEPLOYMENT.md`, `TASKS.md`).
-- [ ] *(Manual post-push)* Push `main` to `syedmoinhussain9/thodafit`, import/deploy on Vercel (Next.js preset, zero env vars), and run `curl -I` checks for `/` and `/sw.js`.
-- [ ] *(Manual post-push)* Verify real-phone HTTPS standalone install + Airplane Mode cold launch across `/`, `/my-stuff`, and `/profile`.
+- [x] *(Manual post-push)* Push `main` to `syedmoinhussain9/thodafit`, import/deploy on Vercel (Next.js preset, zero env vars), and run `curl -I` checks for `/` and `/sw.js`.
+- [x] *(Manual post-push)* Verify real-phone HTTPS standalone install + Airplane Mode cold launch across `/`, `/my-stuff`, and `/profile`.
 
 ## Post-MVP (Deferred — Strictly Outside MVP)
 - [ ] Add optional Google Drive `appDataFolder` BYOC sync adapter (`driveSyncAdapter.ts`) in Profile.

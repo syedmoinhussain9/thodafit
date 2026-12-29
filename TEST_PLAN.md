@@ -43,8 +43,10 @@
 - **Shadow Boxing Audio Fallback (`shadow-boxing-fallback.spec.ts`):** **PASS**
   - Missing `window.speechSynthesis` enters calm visual-only mode, Level `5` + `1-2-3` shows compact legend & bold chips, `Escape` closes and restores focus to trigger button, checklist untouched.
 
-## 4. Known Deferred Manual Checks for Hat 5 (Post-Deploy)
-- Mobile Chrome (Android) & Safari (iOS) real-device standalone "Add to Home Screen" install, safe-area inset visual check, and live synthesized Web Audio bell / TTS voice selection check.
-- User decision pending before `/hat-5-ship`: `LICENSE` (currently MIT) and `AppFooter.tsx` GitHub URL (currently public profile `https://github.com/syedmoinhussain9`).
+## 4. Post-Deploy Release Verification (2026-12-29)
+- **Production Vercel Deploy (`main`):** **PASS** — live over HTTPS (`thodafit`), loads cleanly.
+- **Real-Device Android PWA & Airplane Mode Cold Launch:** **PASS** — installed to Home Screen, reloaded online for SW activation, and verified working offline in Airplane Mode.
+- **License & Footer Alignment (`35d53b2`):** **RESOLVED** — switched from MIT to verbatim `PolyForm-Noncommercial-1.0.0` + root `NOTICE` file, and updated `AppFooter.tsx` to link directly to `https://github.com/syedmoinhussain9/thodafit`.
+- **Deferred / Not Tested Yet:** iOS Safari standalone install / safe-area check (no iOS device on hand) and live `curl -I` header check on the Vercel URL.
 
 ---
